@@ -24,8 +24,11 @@ but is no longer mounted.
 - **Ref, not state.** `useMotionValueEvent` writes scroll progress into a ref that
   `useFrame` reads. Scrolling renders React only when the caption beat changes
   (twice per pass).
-- **One damp stage.** Raw scroll is exponentially smoothed (λ = 18); the camera
-  locks to that value. Double-damping was mushy — this tracks the finger.
+- **Shared scroll track (`lib/scrollTrack.ts`).** Live 3D, WebP scrub, and WebM
+  scrub use one tracker: adaptive damp while the finger moves (λ scales with
+  gap — buttery, no mid-scrub pops); hard snap only on discontinuities
+  (pin re-entry, breakpoint shot swap, tab focus, long frame gaps). Door leaf
+  still snaps when the camera jumps so leaf and lens stay on the same step.
 - **Glide, not stop.** The camera rides one centripetal Catmull-Rom spline through
   every shot (position and target), so it arcs past each composition instead of
   stopping and turning a corner. Between shots, `glide` blends linear and
@@ -128,6 +131,17 @@ Intermittent “need a refresh” on the live door canvas:
 - `StageReady` double-`invalidate`s before `onReady`.
 - `progressRef` is seeded from `scrollYProgress.get()` on mount — `change` alone missed restored / late-mount scroll positions (door stuck closed at frame 0).
 - CameraRig wakes immediately on mount with a wider intersection margin.
+
+Scroll-back lag (door → footer → up again):
+
+- Smoothed progress stayed at the last step; damping then scrubbed the whole path. Re-entry / tab / layout discontinuities snap via `scrollTrack`; continuous scrub uses gap-scaled damp (no hard pop mid-fling). Offline sequence paths share the same tracker.
+
+Anti-flicker:
+
+- Shot set locked for the visit (no desktop/mobile spline swap mid-pin).
+- DPR no longer resizes mid-scrub; parallax only when scroll is idle.
+- Visibility snap debounced (ignore sticky IO flicker).
+- Captions crossfade in place (no `mode="wait"` blank frame).
 
 ## Review Checklist
 

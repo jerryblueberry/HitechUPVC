@@ -8,6 +8,11 @@
 
 import type { MotionValue } from "framer-motion";
 import { useEffect, useRef } from "react";
+import {
+  advanceScrollTrack,
+  createScrollTrack,
+  requestScrollSnap,
+} from "@/lib/scrollTrack";
 
 type SequenceVideoProps = {
   src: string;
@@ -41,8 +46,8 @@ export function SequenceVideo({
     if (!video) return;
 
     let raf = 0;
-    let current = progress.get();
     let lastTime = 0;
+    const track = createScrollTrack(progress.get());
 
     const seek = (t: number) => {
       const duration = video.duration;
@@ -57,6 +62,7 @@ export function SequenceVideo({
     const markReady = () => {
       if (readyRef.current) return;
       readyRef.current = true;
+      requestScrollSnap(track);
       seek(progress.get());
       onReadyRef.current?.();
     };
@@ -67,27 +73,45 @@ export function SequenceVideo({
 
     const tick = (time: number) => {
       const dt = lastTime ? Math.min(0.1, (time - lastTime) / 1000) : 1 / 60;
+      const gap = lastTime ? (time - lastTime) / 1000 > 0.1 : false;
       lastTime = time;
       const target = progress.get();
-      current += (target - current) * (1 - Math.exp(-smoothing * dt));
-      if (Math.abs(target - current) < 0.0004) current = target;
-      seek(current);
-      raf = current === target ? 0 : requestAnimationFrame(tick);
+      if (smoothing <= 0) {
+        track.value = target;
+        track.snap = false;
+      } else {
+        advanceScrollTrack(track, target, dt, gap);
+      }
+      seek(track.value);
+      raf =
+        track.value === target ? 0 : requestAnimationFrame(tick);
       if (!raf) lastTime = 0;
     };
 
-    const unsubscribe = progress.on("change", () => {
+    const unsubscribe = progress.on("change", (value) => {
       if (smoothing <= 0) {
-        current = progress.get();
-        seek(current);
+        track.value = value;
+        seek(value);
         return;
+      }
+      if (Math.abs(value - track.value) > 0.08) {
+        requestScrollSnap(track);
       }
       if (!raf) raf = requestAnimationFrame(tick);
     });
 
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") {
+        requestScrollSnap(track);
+        if (!raf) raf = requestAnimationFrame(tick);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
     return () => {
       unsubscribe();
       cancelAnimationFrame(raf);
+      document.removeEventListener("visibilitychange", onVisibility);
       video.removeEventListener("loadedmetadata", markReady);
       video.removeEventListener("canplay", markReady);
     };

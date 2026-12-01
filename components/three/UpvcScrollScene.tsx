@@ -34,7 +34,12 @@ import {
   type HardwareSlug,
 } from "@/lib/upvc3d";
 import { getUpvcPngForOpening } from "@/lib/upvcAssets";
-import { SETTLE_EPSILON } from "./demand";
+import {
+  advanceScrollTrack,
+  createScrollTrack,
+  requestScrollSnap,
+  SCROLL_SETTLE,
+} from "@/lib/scrollTrack";
 import { useCanHover } from "./hooks";
 import { sceneQuality, useDeviceTier } from "./quality";
 import { UpvcStage } from "./UpvcStage";
@@ -54,10 +59,10 @@ const PARALLAX_REACH = 0.026;
 /** Drift catch-up — slow, so the cursor nudges the camera rather than steers it. */
 const PARALLAX_LAMBDA = 3.2;
 
-/** How quickly smoothed progress catches the finger (higher = snappier). */
-const PROGRESS_LAMBDA = 18;
 /** Door leaf catch-up — slightly softer than the camera for a physical feel. */
 const OPEN_DAMPING = 9;
+/** A paused tab / long hitch — treat as discontinuity and snap. */
+const FRAME_GAP_S = 0.1;
 /** A frame this long is under 42fps — visible as a stutter in a moving camera. */
 const SLOW_FRAME_S = 0.024;
 /** Compile and texture decode land in the first frames; they are not stutter. */
@@ -94,16 +99,31 @@ function CameraRig({
   // kept the scene redrawing while the visitor scrolled the rest of the page.
   const lastInputAt = useRef(0);
   const inView = useRef(false);
+  const hiddenAt = useRef(0);
+  const track = useRef(createScrollTrack(0));
   useEffect(() => {
     const wake = () => {
       if (!inView.current) return;
       lastInputAt.current = performance.now();
       invalidate();
     };
+    const onVisible = (forceSnap: boolean) => {
+      // Ignore sticky IO flicker; only snap after a real leave (footer / tab).
+      if (
+        forceSnap ||
+        (hiddenAt.current > 0 && performance.now() - hiddenAt.current > 280)
+      ) {
+        requestScrollSnap(track.current);
+      }
+      wake();
+    };
     const observer = new IntersectionObserver(
       ([entry]) => {
-        inView.current = entry.isIntersecting;
-        if (entry.isIntersecting) wake();
+        const visible = entry.isIntersecting;
+        if (!visible && inView.current) hiddenAt.current = performance.now();
+        if (visible && !inView.current) onVisible(false);
+        inView.current = visible;
+        if (visible) wake();
       },
       // Sticky pin + absolute canvas: a generous margin so the first paint and
       // the first scroll tick are not dropped while the observer catches up.
@@ -112,11 +132,17 @@ function CameraRig({
     observer.observe(gl.domElement);
     // Kick the loop immediately — do not wait for the first IO callback.
     inView.current = true;
+    requestScrollSnap(track.current);
     wake();
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") onVisible(true);
+    };
     window.addEventListener("scroll", wake, { passive: true });
+    document.addEventListener("visibilitychange", onVisibility);
     return () => {
       observer.disconnect();
       window.removeEventListener("scroll", wake);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [gl, invalidate]);
 
@@ -160,7 +186,6 @@ function CameraRig({
   const desiredTarget = useRef(new THREE.Vector3());
   const right = useRef(new THREE.Vector3());
   const up = useRef(new THREE.Vector3());
-  const initialised = useRef(false);
   const shotsId = useRef(shots);
 
   // The scene opens at full resolution and keeps it unless this device proves
@@ -175,25 +200,20 @@ function CameraRig({
   useEffect(() => {
     if (shotsId.current === shots) return;
     shotsId.current = shots;
-    initialised.current = false;
+    requestScrollSnap(track.current);
     invalidate();
   }, [shots, invalidate]);
 
   useFrame((state, delta) => {
     const step = Math.min(delta, 0.05);
     const raw = clamp01(progressRef.current);
-
-    if (!initialised.current) {
-      smoothProgressRef.current = raw;
-      initialised.current = true;
-    } else {
-      smoothProgressRef.current = THREE.MathUtils.damp(
-        smoothProgressRef.current,
-        raw,
-        PROGRESS_LAMBDA,
-        step
-      );
-    }
+    // Continuous scrub = adaptive damp. Re-entry / tab / long hitch = snap.
+    smoothProgressRef.current = advanceScrollTrack(
+      track.current,
+      raw,
+      step,
+      delta > FRAME_GAP_S
+    );
 
     const p = clamp01(smoothProgressRef.current);
 
@@ -209,8 +229,13 @@ function CameraRig({
     camera.position.copy(desiredPosition.current);
     camera.lookAt(desiredTarget.current);
 
+    const catchingUp =
+      Math.abs(smoothProgressRef.current - raw) > SCROLL_SETTLE;
+    const recentlyInput = performance.now() - lastInputAt.current < 320;
+    // Parallax only while the scroll is settled — otherwise cursor drift
+    // fights the scrub and reads as flicker.
     let drifting = false;
-    if (parallax) {
+    if (parallax && !catchingUp && !recentlyInput) {
       pointer.current.x = THREE.MathUtils.damp(
         pointer.current.x,
         pointerGoal.current.x,
@@ -236,28 +261,33 @@ function CameraRig({
         .addScaledVector(right.current, pointer.current.x * reach)
         .addScaledVector(up.current, -pointer.current.y * reach * 0.6);
       camera.lookAt(desiredTarget.current);
+    } else if (parallax && (catchingUp || recentlyInput)) {
+      // Ease drift out while scrubbing so the lens does not jump when scroll stops.
+      pointer.current.x = THREE.MathUtils.damp(pointer.current.x, 0, 10, step);
+      pointer.current.y = THREE.MathUtils.damp(pointer.current.y, 0, 10, step);
+      pointerGoal.current.set(0, 0);
     }
 
-    const catchingUp =
-      Math.abs(smoothProgressRef.current - raw) > SETTLE_EPSILON;
-    const recentlyInput = performance.now() - lastInputAt.current < 320;
     const moving = catchingUp || recentlyInput || drifting;
 
+    // DPR resize mid-scrub flashes a blank buffer. Only step down once the
+    // sequence is idle, after warmup, and never while the finger is moving.
     if (warmup.current < WARMUP_FRAMES) {
       warmup.current += 1;
     } else if (
       !stepped.current &&
-      moving &&
-      delta < 0.2 &&
+      !moving &&
+      delta < 0.05 &&
       reducedDpr < state.viewport.dpr
     ) {
       slowScore.current = Math.max(
         0,
-        slowScore.current + (delta > SLOW_FRAME_S ? 1 : -1)
+        slowScore.current + (delta > SLOW_FRAME_S ? 1 : -0.5)
       );
       if (slowScore.current >= SLOW_FRAME_BUDGET) {
         stepped.current = true;
         setDpr(reducedDpr);
+        invalidate();
       }
     }
 
@@ -286,6 +316,8 @@ export interface UpvcScrollSceneProps {
   fallback?: ReactNode;
   /** Fires once the first compiled frame is on screen */
   onReady?: () => void;
+  /** Fires if GL is lost and the stage is remounting */
+  onSuspend?: () => void;
   /** Offline capture: keep buffer, still-render, sharper DPR */
   capture?: boolean;
 }
@@ -304,6 +336,7 @@ export function UpvcScrollScene({
   className,
   fallback,
   onReady,
+  onSuspend,
   capture = false,
 }: UpvcScrollSceneProps) {
   const quality = sceneQuality(useDeviceTier());
@@ -346,8 +379,9 @@ export function UpvcScrollScene({
       maxDpr={capture ? 2 : quality.dpr}
       antialias={quality.antialias}
       contactShadow={quality.contactShadow}
-      fadeMs={200}
+      fadeMs={280}
       onReady={onReady}
+      onSuspend={onSuspend}
       immediate
       renderWhenReduced={capture}
       preserveDrawingBuffer={capture}
@@ -357,7 +391,8 @@ export function UpvcScrollScene({
         progressRef={progressRef}
         smoothProgressRef={smoothProgressRef}
         shots={shots}
-        reducedDpr={capture ? 2 : quality.reducedDpr}
+        // Same ceiling as maxDpr — runtime DPR drops resize the buffer and flash.
+        reducedDpr={capture ? 2 : quality.dpr}
         parallax={canHover && !capture}
       />
       <UpvcUnit

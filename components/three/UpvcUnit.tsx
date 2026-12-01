@@ -18,7 +18,7 @@ import type {
   HardwareSpec,
   UpvcModelSpec,
 } from "@/lib/upvc3d";
-import { SETTLE_EPSILON, useInvalidateOn } from "./demand";
+import { SCROLL_SNAP_DELTA, SETTLE_EPSILON, useInvalidateOn } from "./demand";
 import { ringGeometry, slabGeometry } from "./geometry";
 import {
   useGasketMaterial,
@@ -346,17 +346,24 @@ export function UpvcUnit({
 
   useFrame((state, delta) => {
     const target = clamp01(openSource ? openSource() : open);
-    progress.current = THREE.MathUtils.damp(
-      progress.current,
-      target,
-      damping,
-      Math.min(delta, 0.1)
-    );
+    const gap = Math.abs(target - progress.current);
+    // Keep the leaf on the same step as the camera after a scroll jump /
+    // re-entry — damping alone left the door lagging a beat behind.
+    if (gap > SCROLL_SNAP_DELTA) {
+      progress.current = target;
+    } else {
+      progress.current = THREE.MathUtils.damp(
+        progress.current,
+        target,
+        damping,
+        Math.min(delta, 0.1)
+      );
+      if (Math.abs(target - progress.current) < SETTLE_EPSILON) {
+        progress.current = target;
+      }
+    }
     const settling =
       Math.abs(target - progress.current) < SETTLE_EPSILON;
-    if (settling) {
-      progress.current = target;
-    }
 
     const p = progress.current;
     const rig = spec.rig;

@@ -42,6 +42,7 @@ _(none)_
 
 ## Review
 
+- [ ] ScrollDoorSequence — snap-to-step on re-entry so scroll-back from footer is not laggy
 - [ ] ScrollDoorSequence — fix intermittent blank/stuck canvas that needed a refresh (frameloop `never` race + progressRef sync)
 
 Real-time 3D (ADR 006) — awaiting sign-off:

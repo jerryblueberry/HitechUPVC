@@ -134,13 +134,15 @@ function nextBeat(progress: number, current: number) {
  * copy wherever the visitor stops. Scroll only picks which beat is showing.
  */
 const captionVariants: Variants = {
-  hidden: {},
-  shown: { transition: { staggerChildren: 0.11, delayChildren: 0.05 } },
+  hidden: { opacity: 0 },
+  shown: {
+    opacity: 1,
+    transition: { staggerChildren: 0.11, delayChildren: 0.05 },
+  },
+  // Soft crossfade — no blur/slide exit (those flash empty frames with mode wait).
   exit: {
     opacity: 0,
-    y: -14,
-    filter: "blur(6px)",
-    transition: { duration: 0.32, ease: EASE },
+    transition: { duration: 0.22, ease: EASE },
   },
 };
 
@@ -273,8 +275,21 @@ export function ScrollDoorSequence() {
     setBeat((current) => nextBeat(value, current));
   }, [scrollYProgress]);
   useMotionValueEvent(scrollYProgress, "change", (value) => {
+    const prev = progressRef.current;
     progressRef.current = value;
+    // Large jumps (footer → pin) skip hysteresis so the caption matches the
+    // camera step immediately instead of lagging a beat behind.
     setBeat((current) => {
+      if (Math.abs(value - prev) > 0.08) {
+        let beat = 0;
+        while (
+          beat < BEAT_STARTS.length - 1 &&
+          value >= BEAT_STARTS[beat + 1]
+        ) {
+          beat += 1;
+        }
+        return beat;
+      }
       const next = nextBeat(value, current);
       return next === current ? current : next;
     });
@@ -294,6 +309,14 @@ export function ScrollDoorSequence() {
   const tier = useDeviceTier();
   // Mid + high: live WebGL (same finish as desktop). Low: WebM scrub, else frames.
   const live3d = allowsScrollSceneLive3d(tier) && webgl !== false;
+  // Lock the camera path for this visit — swapping desktop/mobile shots mid-pin
+  // rebuilds the spline and flashes a different composition.
+  const [pinnedShots, setPinnedShots] = useState<CameraShot[] | null>(null);
+  useEffect(() => {
+    if (pinnedShots) return;
+    setPinnedShots(isDesktop ? DESKTOP_SHOTS : MOBILE_SHOTS);
+  }, [isDesktop, pinnedShots]);
+  const activeShots = pinnedShots ?? (isDesktop ? DESKTOP_SHOTS : MOBILE_SHOTS);
   const offline = prefersHomeSequences(tier) && !live3d;
   const doorSequence = offline ? doorSequenceFor(isLandscape) : null;
   const doorVideo = offline ? doorVideoFor(isLandscape) : null;
@@ -301,8 +324,8 @@ export function ScrollDoorSequence() {
   const useSequence = Boolean(doorSequence) && !useVideo;
   const [sceneReady, setSceneReady] = useState(false);
   const [offlineReady, setOfflineReady] = useState(false);
-  const [posterDone, setPosterDone] = useState(false);
   const handleSceneReady = useCallback(() => setSceneReady(true), []);
+  const handleSceneSuspend = useCallback(() => setSceneReady(false), []);
   const handleOfflineReady = useCallback(() => setOfflineReady(true), []);
   const productReady = live3d ? sceneReady : offlineReady;
   const showMotion = live3d || useVideo || useSequence;
@@ -311,9 +334,17 @@ export function ScrollDoorSequence() {
     : isLandscape
       ? "/images/door/door-desktop.webp"
       : "/images/door/door-mobile.webp";
-  // The still is the opening shot only. If the visitor is already moving
-  // through the sequence before the scene is up, it gets out of the way.
-  const posterScrollFade = useTransform(scrollYProgress, [0, 0.04], [1, 0]);
+  const posterFallback = (
+    <div className="relative h-full w-full">
+      <Image
+        src={posterSrc}
+        alt="Hi-Tech uPVC French door"
+        fill
+        sizes="100vw"
+        className="object-cover"
+      />
+    </div>
+  );
 
   useEffect(() => {
     if (!useSequence || !doorSequence) return;
@@ -381,42 +412,28 @@ export function ScrollDoorSequence() {
           />
 
           {/*
-            The opening shot, rendered by this scene and captured wide: with a
-            fixed vertical FOV any viewport is a centred slice of it, so
-            object-cover lands it exactly where the first live frame draws.
-            Re-capture if the model, lighting or the first shot changes.
+            Permanent underlay — never unmount. Live canvas fades in on top.
+            If WebGL is slow, lost, or the visitor scrubs before compile, the
+            door still reads on screen (sequence must not go blank).
           */}
-          {!posterDone && (
-            <motion.div
-              className="pointer-events-none absolute inset-0"
-              style={{
-                opacity: !showMotion ? 1 : posterScrollFade,
-              }}
-              aria-hidden
-            >
-              <div
-                className="absolute inset-0 transition-opacity duration-300 ease-out"
-                style={{
-                  opacity: showMotion && productReady ? 0 : 1,
-                  transitionDelay:
-                    showMotion && productReady ? "200ms" : "0ms",
-                }}
-                onTransitionEnd={() => {
-                  if (showMotion && productReady) setPosterDone(true);
-                }}
-              >
-                <Image
-                  key={posterSrc}
-                  src={posterSrc}
-                  alt="Hi-Tech uPVC French door — closed pose before scroll animation"
-                  fill
-                  loading="eager"
-                  sizes="100vw"
-                  className="object-cover"
-                />
-              </div>
-            </motion.div>
-          )}
+          <div
+            className="pointer-events-none absolute inset-0 transition-opacity duration-300 ease-out"
+            style={{
+              opacity: showMotion && productReady ? 0 : 1,
+              transitionDelay: showMotion && productReady ? "160ms" : "0ms",
+            }}
+            aria-hidden
+          >
+            <Image
+              key={posterSrc}
+              src={posterSrc}
+              alt="Hi-Tech uPVC French door — closed pose before scroll animation"
+              fill
+              loading="eager"
+              sizes="100vw"
+              className="object-cover"
+            />
+          </div>
 
           {live3d ? (
             <ApproachedMount
@@ -429,13 +446,14 @@ export function ScrollDoorSequence() {
               <ClaimDoorCanvas>
                 <LazyUpvcScrollScene
                   progressRef={progressRef}
-                  shots={isDesktop ? DESKTOP_SHOTS : MOBILE_SHOTS}
+                  shots={activeShots}
                   openingType="hinged"
                   category="doors"
                   hardwareSlug="brushed"
                   className="h-full w-full"
-                  fallback={null}
+                  fallback={posterFallback}
                   onReady={handleSceneReady}
+                  onSuspend={handleSceneSuspend}
                 />
               </ClaimDoorCanvas>
             </ApproachedMount>
@@ -486,16 +504,30 @@ export function ScrollDoorSequence() {
             <div className="container-content flex h-full items-end pb-[max(2.5rem,env(safe-area-inset-bottom))] lg:items-center lg:pb-0">
               <motion.div
                 style={{ y: captionDrift }}
-                className="w-full max-w-md lg:max-w-[28rem]"
+                className="relative w-full max-w-md lg:max-w-[28rem]"
                 aria-hidden
               >
-                <AnimatePresence mode="wait">
+                {/* Crossfade in place — mode sync avoids the blank gap of "wait". */}
+                <AnimatePresence initial={false}>
                   {stageSeen && (
-                    <CaptionReveal
+                    <motion.div
                       key={beat}
-                      caption={CAPTIONS[beat]}
-                      index={beat}
-                    />
+                      className="w-full"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{
+                        opacity: 0,
+                        position: "absolute",
+                        insetInline: 0,
+                        top: 0,
+                      }}
+                      transition={{ duration: 0.28, ease: EASE }}
+                    >
+                      <CaptionReveal
+                        caption={CAPTIONS[beat]}
+                        index={beat}
+                      />
+                    </motion.div>
                   )}
                 </AnimatePresence>
               </motion.div>

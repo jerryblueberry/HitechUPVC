@@ -77,6 +77,8 @@ export interface UpvcStageProps {
   fadeMs?: number;
   /** Fires after compileAsync + first painted frame */
   onReady?: () => void;
+  /** Fires if the GL context is lost and the canvas is about to remount */
+  onSuspend?: () => void;
   /**
    * Keep the drawing buffer after present — required for offline frame
    * capture (`/dev/capture`). Never enable on production canvases.
@@ -139,6 +141,7 @@ export function UpvcStage({
   antialias = true,
   fadeMs = 500,
   onReady,
+  onSuspend,
   preserveDrawingBuffer = false,
 }: UpvcStageProps) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -148,10 +151,23 @@ export function UpvcStage({
   const reducedMotion = usePrefersReducedMotion();
   const [ready, setReady] = useState(false);
   const [contextLost, setContextLost] = useState(false);
+  const [contextKey, setContextKey] = useState(0);
   const handleReady = useCallback(() => {
     setReady(true);
     onReady?.();
   }, [onReady]);
+  // Other home canvases can steal the GPU. Remount once so the door sequence
+  // is not left permanently blank behind a removed poster.
+  useEffect(() => {
+    if (!contextLost) return;
+    onSuspend?.();
+    const timer = window.setTimeout(() => {
+      setReady(false);
+      setContextLost(false);
+      setContextKey((key) => key + 1);
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [contextLost, onSuspend]);
 
   const settled = usePageSettled();
   const tier = useDeviceTier();
@@ -165,11 +181,10 @@ export function UpvcStage({
   const shouldMount = eager
     ? true
     : approached && othersIdle && (immediate || settled);
-  // `frameloop="never"` ignores invalidate(). The in-view observer starts
-  // false and only flips after layout — so compile + onReady could finish
-  // while the loop was still "never", fading the poster onto a blank buffer.
-  // Eager/immediate canvases (hero, scroll door) stay on demand so the first
-  // paint and scroll wakes always land.
+  // `frameloop="never"` ignores invalidate(). Immediate canvases (scroll door)
+  // stay on demand after first paint so a still-distant approach-mount does
+  // not park the loop before the pin; CameraRig only wakes while on screen
+  // and snaps to the current scroll step when the visitor returns.
   const loopActive = eager || immediate || inView || !ready;
 
   // Above-the-fold scenes hold the thread until their first frame, or 4.5s.
@@ -218,6 +233,7 @@ export function UpvcStage({
           }}
         >
           <Canvas
+            key={contextKey}
             dpr={dprRange}
             frameloop={loopActive ? "demand" : "never"}
             gl={{

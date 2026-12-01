@@ -3,6 +3,11 @@
 import type { MotionValue } from "framer-motion";
 import { useEffect, useRef } from "react";
 import type { FrameSequence } from "@/lib/sequences";
+import {
+  advanceScrollTrack,
+  createScrollTrack,
+  requestScrollSnap,
+} from "@/lib/scrollTrack";
 import { getFrameStore } from "./frameStore";
 import { SequencePainter, type SequenceFit } from "./SequencePainter";
 
@@ -53,36 +58,53 @@ export function SequenceCanvas({
       firstPaintRef.current?.()
     );
     const last = sequence.count - 1;
-
-    let current = progress.get();
+    const track = createScrollTrack(progress.get());
     let raf = 0;
     let lastTime = 0;
 
-    painter.setPosition(current * last);
+    painter.setPosition(track.value * last);
 
     const tick = (time: number) => {
       const dt = lastTime ? Math.min(0.1, (time - lastTime) / 1000) : 1 / 60;
+      const gap = lastTime ? (time - lastTime) / 1000 > 0.1 : false;
       lastTime = time;
       const target = progress.get();
-      current += (target - current) * (1 - Math.exp(-smoothing * dt));
-      if (Math.abs(target - current) < 0.0004) current = target;
-      painter.setPosition(current * last);
-      raf = current === target ? 0 : requestAnimationFrame(tick);
+      if (smoothing <= 0) {
+        track.value = target;
+        track.snap = false;
+      } else {
+        advanceScrollTrack(track, target, dt, gap);
+      }
+      painter.setPosition(track.value * last);
+      raf =
+        track.value === target ? 0 : requestAnimationFrame(tick);
       if (!raf) lastTime = 0;
     };
 
     const unsubscribe = progress.on("change", (value) => {
       if (smoothing <= 0) {
-        current = value;
+        track.value = value;
         painter.setPosition(value * last);
         return;
+      }
+      if (Math.abs(value - track.value) > 0.08) {
+        requestScrollSnap(track);
       }
       if (!raf) raf = requestAnimationFrame(tick);
     });
 
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") {
+        requestScrollSnap(track);
+        if (!raf) raf = requestAnimationFrame(tick);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
     return () => {
       unsubscribe();
       cancelAnimationFrame(raf);
+      document.removeEventListener("visibilitychange", onVisibility);
       painter.dispose();
     };
   }, [sequence, progress, fit, smoothing]);
