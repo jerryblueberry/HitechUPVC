@@ -95,10 +95,16 @@ function StageReady({ onReady }: { onReady: () => void }) {
     let cancelled = false;
     const done = () => {
       if (cancelled) return;
+      // Two frames: first presents the compiled scene, second confirms the
+      // buffer is on screen before the poster fades (avoids a blank flash
+      // when frameloop had briefly been "never" during mount).
       invalidate();
-      // Let the compiled frame land before the fade starts.
       requestAnimationFrame(() => {
-        if (!cancelled) onReady();
+        if (cancelled) return;
+        invalidate();
+        requestAnimationFrame(() => {
+          if (!cancelled) onReady();
+        });
       });
     };
     gl.compileAsync(scene, camera).then(done, done);
@@ -159,6 +165,12 @@ export function UpvcStage({
   const shouldMount = eager
     ? true
     : approached && othersIdle && (immediate || settled);
+  // `frameloop="never"` ignores invalidate(). The in-view observer starts
+  // false and only flips after layout — so compile + onReady could finish
+  // while the loop was still "never", fading the poster onto a blank buffer.
+  // Eager/immediate canvases (hero, scroll door) stay on demand so the first
+  // paint and scroll wakes always land.
+  const loopActive = eager || immediate || inView || !ready;
 
   // Above-the-fold scenes hold the thread until their first frame, or 4.5s.
   useEffect(() => {
@@ -207,7 +219,7 @@ export function UpvcStage({
         >
           <Canvas
             dpr={dprRange}
-            frameloop={inView || eager ? "demand" : "never"}
+            frameloop={loopActive ? "demand" : "never"}
             gl={{
               antialias,
               alpha: backdrop === "transparent",
@@ -234,7 +246,7 @@ export function UpvcStage({
               );
             }}
           >
-            <WakeOnView inView={inView || eager} />
+            <WakeOnView inView={loopActive} />
 
             {/* HDRI does the heavy lifting; the key light just sharpens the
                 chamfer highlights and drives the contact shadow. */}

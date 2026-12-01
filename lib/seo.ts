@@ -59,6 +59,7 @@ export function mergeKeywords(pageKeywords: readonly string[] = []): string[] {
 export function getSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
   if (explicit) return explicit;
+  // Legacy Vercel preview URL (paused account — prefer Cloudflare vars above)
   const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL?.replace(/\/$/, "");
   if (vercel) return `https://${vercel}`;
   return "http://localhost:3000";

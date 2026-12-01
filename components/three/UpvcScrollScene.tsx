@@ -105,9 +105,14 @@ function CameraRig({
         inView.current = entry.isIntersecting;
         if (entry.isIntersecting) wake();
       },
-      { rootMargin: "80px" }
+      // Sticky pin + absolute canvas: a generous margin so the first paint and
+      // the first scroll tick are not dropped while the observer catches up.
+      { rootMargin: "50% 0px", threshold: [0, 0.01] }
     );
     observer.observe(gl.domElement);
+    // Kick the loop immediately — do not wait for the first IO callback.
+    inView.current = true;
+    wake();
     window.addEventListener("scroll", wake, { passive: true });
     return () => {
       observer.disconnect();

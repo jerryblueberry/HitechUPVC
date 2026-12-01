@@ -8,7 +8,7 @@ Home proof figures on the same ruled spec grid as `USPStrip`: years, installatio
 cities, satisfaction.
 
 ## Design Decisions
-- Figures from `company.json`: 10+ years, 1,000+ installations, 48 cities, 98% satisfaction
+- Figures from `company.json`: 20+ years, 15,000+ installations, 48 cities, 98% satisfaction
 - Years and installations both use “+”
 - `bg-surface`, charcoal display figures, charcoal/70 labels — no navy band
 - Hairline dividers (`charcoal/12`); 2×2 below `lg`, shared two-row grid from `lg`

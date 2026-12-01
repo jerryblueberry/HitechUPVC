@@ -1,0 +1,40 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	"name": "hitech-upvc",
+	"compatibility_date": "2026-11-25",
+	"compatibility_flags": [
+		"nodejs_compat",
+		"global_fetch_strictly_public"
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "hitech-upvc"
+		}
+	],
+	"images": {
+		"binding": "IMAGES"
+	},
+	"vars": {
+		"NEXT_PUBLIC_SITE_URL": "https://www.hitechgroupnepal.com",
+		"NEXT_PUBLIC_GTM_ID": "GTM-5TP729V4"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"routes": [
+		{
+			"pattern": "hitechgroupnepal.com/*",
+			"zone_name": "hitechgroupnepal.com"
+		},
+		{
+			"pattern": "www.hitechgroupnepal.com/*",
+			"zone_name": "hitechgroupnepal.com"
+		}
+	]
+}

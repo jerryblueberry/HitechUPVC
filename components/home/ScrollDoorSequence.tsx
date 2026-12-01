@@ -264,10 +264,20 @@ export function ScrollDoorSequence() {
   });
 
   const [beat, setBeat] = useState(0);
+  // `change` only fires on deltas. If the canvas mounts after the visitor has
+  // already scrolled into the pin (or the page restores a scroll offset), seed
+  // the ref from the current value so the door is not stuck on frame 0.
+  useEffect(() => {
+    const value = scrollYProgress.get();
+    progressRef.current = value;
+    setBeat((current) => nextBeat(value, current));
+  }, [scrollYProgress]);
   useMotionValueEvent(scrollYProgress, "change", (value) => {
     progressRef.current = value;
-    const next = nextBeat(value, beat);
-    if (next !== beat) setBeat(next);
+    setBeat((current) => {
+      const next = nextBeat(value, current);
+      return next === current ? current : next;
+    });
   });
 
   const stageRef = useRef<HTMLDivElement>(null);

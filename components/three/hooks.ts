@@ -178,6 +178,14 @@ export function useInViewport<T extends Element>(
       { rootMargin }
     );
     observer.observe(element);
+    // Synchronous first read — waiting only on the async callback left
+    // frameloop="never" for a frame and blanked the scroll-door canvas.
+    const rect = element.getBoundingClientRect();
+    const margin = Number.parseFloat(rootMargin) || 0;
+    const vh = window.innerHeight;
+    const near =
+      rect.bottom >= -margin && rect.top <= vh + margin;
+    if (near) setInView(true);
     return () => observer.disconnect();
   }, [ref, rootMargin]);
 

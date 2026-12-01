@@ -2,7 +2,7 @@
 
 Status: review
 Owner: agent
-Last reviewed: 2026-09-29
+Last reviewed: 2026-12-01
 
 ## Purpose
 
@@ -120,6 +120,15 @@ static prose section (`renderWhenReduced={false}`).
 `framer-motion` (`useScroll`, `useMotionValueEvent`, `useTransform`),
 `components/three/LazyUpvcScrollScene` (+ `prefetchUpvcScrollScene`)
 
+## Implementation Notes (2026-12-01)
+
+Intermittent “need a refresh” on the live door canvas:
+
+- `UpvcStage` used `frameloop="never"` until `useInViewport` flipped true. Compile/`onReady` could finish in that window, so the poster faded onto an undrawn buffer. Immediate canvases (this sequence) now stay on `demand` until ready / in view.
+- `StageReady` double-`invalidate`s before `onReady`.
+- `progressRef` is seeded from `scrollYProgress.get()` on mount — `change` alone missed restored / late-mount scroll positions (door stuck closed at frame 0).
+- CameraRig wakes immediately on mount with a wider intersection margin.
+
 ## Review Checklist
 
 - [x] Captions legible at every scroll position, including on beat boundaries
@@ -132,4 +141,5 @@ static prose section (`renderWhenReduced={false}`).
 - [x] Same quality on touch and pointer; one measured step down if frames drop
 - [x] Prefetch + early approach mount
 - [x] Reduced-motion fallback renders the same information
+- [x] Live canvas paints without a manual refresh (frameloop + progress seed)
 - [ ] Verify pin behaviour against a real trackpad at 1440px and 1920px

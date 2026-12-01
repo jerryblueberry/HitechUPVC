@@ -42,6 +42,8 @@ _(none)_
 
 ## Review
 
+- [ ] ScrollDoorSequence — fix intermittent blank/stuck canvas that needed a refresh (frameloop `never` race + progressRef sync)
+
 Real-time 3D (ADR 006) — awaiting sign-off:
 
 - [x] `lib/upvc3d.ts` — parametric model specs, finishes, hardware, glazing
@@ -67,7 +69,7 @@ Real-time 3D (ADR 006) — awaiting sign-off:
 - [x] Hero load — eager stage, prefetch viewer during intro, open after compile, shared device budget
 - [x] Render quality policy — `components/three/quality.ts`: one tier table for DPR, MSAA, contact shadow, glass and HDRI, so phones render the model at the same fidelity as desktops and only metered or low-memory devices step down
 - [x] Testimonials — phone snap row / three equal cards from `md` up, Kathmandu valley reviews with neighbourhood lines
-- [x] Stats band — 10 years, 1,000+ installations; cream display figures with hairline columns
+- [x] Stats band — 20 years, 15,000+ installations; cream display figures with hairline columns
 - [x] CTA section — solid navy, split headline/actions, no pulsing gold blob
 - [x] Product catalogue filters — sticky chips aligned with hero pills; finish swatches + snap scroll
 
