@@ -3,6 +3,7 @@ import type {
   ColorSwatch,
   Company,
   FAQ,
+  ManufacturingContent,
   Navigation,
   Product,
   ProductCategory,
@@ -21,8 +22,8 @@ import companyData from "@/data/company.json";
 import doorsData from "@/data/doors.json";
 import faqsData from "@/data/faqs.json";
 import guidesData from "@/data/guides.json";
+import manufacturingData from "@/data/manufacturing.json";
 import navigationData from "@/data/navigation.json";
-import panelsData from "@/data/panels.json";
 import productsData from "@/data/products.json";
 import projectsData from "@/data/projects.json";
 import quoteData from "@/data/quote.json";
@@ -34,7 +35,6 @@ import windowsData from "@/data/windows.json";
 const categoryData: Record<ProductCategory, Product[]> = {
   windows: windowsData as Product[],
   doors: doorsData as Product[],
-  panels: panelsData as Product[],
 };
 
 export function getCompany(): Company {
@@ -45,8 +45,12 @@ export function getAbout(): AboutContent {
   return aboutData as AboutContent;
 }
 
+export function getManufacturing(): ManufacturingContent {
+  return manufacturingData as ManufacturingContent;
+}
+
 export function getQuote(): QuoteContent {
-  return quoteData as QuoteContent;
+  return quoteData as unknown as QuoteContent;
 }
 
 export function getNavigation(): Navigation {
@@ -59,10 +63,6 @@ export function getWindows(): Product[] {
 
 export function getDoors(): Product[] {
   return categoryData.doors;
-}
-
-export function getPanels(): Product[] {
-  return categoryData.panels;
 }
 
 export function getProductsByCategory(category: ProductCategory): Product[] {
@@ -110,7 +110,6 @@ export function getAllProducts(): Product[] {
   return [
     ...categoryData.windows,
     ...categoryData.doors,
-    ...categoryData.panels,
   ];
 }
 

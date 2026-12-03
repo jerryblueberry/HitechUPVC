@@ -12,6 +12,8 @@ Site footer with nav links, contact info, socials, and certification badges.
 - Gold accent on link hovers
 - Bottom bar: copyright, “Made with love in Nepal”, socials
 - Social links show a platform icon beside the label (Instagram glyph)
+- Contact column: main phone first (marked "Main"), then other numbers and emails; "Our sites" lists each location as a block (label, address, optional phone, Directions link) instead of inline text
+- Text contrast: body copy `text-surface/80–90`, muted labels `/60–70`, gold only for eyebrows, hovers and Directions links
 
 ## Props / Data
 - `navigation.json`, `company.json`

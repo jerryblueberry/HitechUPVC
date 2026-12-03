@@ -65,7 +65,7 @@ export function ServiceAreaView({
           <RevealOnScroll className="mb-16 max-w-3xl">
             <p className="eyebrow mb-3 text-gold">Also explore</p>
             <h2 className="font-display text-[clamp(1.5rem,3vw,2rem)] tracking-tight text-charcoal">
-              Windows, doors, and panels — made to measure.
+              Windows and doors — made to measure.
             </h2>
             <div className="mt-5 flex flex-wrap gap-3 text-sm font-medium">
               <Link href="/products/windows" className="text-navy underline-offset-4 hover:underline">
@@ -73,9 +73,6 @@ export function ServiceAreaView({
               </Link>
               <Link href="/products/doors" className="text-navy underline-offset-4 hover:underline">
                 uPVC doors
-              </Link>
-              <Link href="/products/panels" className="text-navy underline-offset-4 hover:underline">
-                uPVC panels
               </Link>
               <Link href="/why-upvc" className="text-navy underline-offset-4 hover:underline">
                 Why uPVC

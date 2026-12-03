@@ -60,7 +60,6 @@ export const OPENING_TYPE_PNG: Record<OpeningType, string> = {
 export const CATEGORY_PNG: Record<ProductCategory, string> = {
   windows: "/images/hero/casement.webp",
   doors: "/images/hero/french.webp",
-  panels: "/images/hero/casement.webp",
 };
 
 /** Category posters for the home showcase. `null` = no still; use live or wash. */

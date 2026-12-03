@@ -179,7 +179,7 @@ export function UpvcConfigurator({
             href={quoteHref(category, openingType)}
             className="inline-flex items-center justify-center gap-2 rounded-full bg-navy px-6 py-3 text-sm font-medium text-surface shadow-[0_1px_2px_rgba(14,42,62,0.12)] transition-[background-color,box-shadow,transform] duration-300 ease-[var(--ease-premium)] hover:bg-charcoal hover:shadow-[0_8px_20px_-8px_rgba(14,42,62,0.45)] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
-            Get a quote for this {category === "doors" ? "door" : category === "panels" ? "panel" : "window"}
+            Get a quote for this {category === "doors" ? "door" : "window"}
             <span aria-hidden>→</span>
           </Link>
           <p className="text-caption text-charcoal/50">Free site measurement · No obligation</p>

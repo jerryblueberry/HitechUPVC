@@ -16,7 +16,7 @@ Single source for backlog, in-progress, review, and done. Update on every task.
 
 ### Other Pages
 - [x] Gallery page — Apple-style grid/masonry, collection filters, Cloudinary-ready `projects.json`
-- [ ] About page (coming-soon placeholder live)
+- [x] About page — live (see docs/pages/about.md)
 - [ ] Get Quote multi-step form (coming-soon placeholder live)
 
 ### Polish
@@ -42,6 +42,9 @@ _(none)_
 
 ## Review
 
+- [ ] Wall panels removed site-wide — Hi-Tech does not deal in wall panels: deleted `/products/panels` routes, `panels.json`, the panel 3D viewer, quote-builder Panels option, nav/sitemap/schema/llms.txt/SEO copy; manufacturing section is now four product lines
+- [ ] Manufacturing — home `ManufacturingShowcase` section + dedicated `/manufacturing` page (9 years manufacturing, product types, process, FAQ JSON-LD, sitemap, llms.txt, nav)
+- [ ] Phones — +977 985-1033536 is the primary number (header, mobile nav, contact, JSON-LD); Hitech Glass shows +977 981-0058285 via optional `address.phone`
 - [ ] ScrollDoorSequence — snap-to-step on re-entry so scroll-back from footer is not laggy
 - [ ] ScrollDoorSequence — fix intermittent blank/stuck canvas that needed a refresh (frameloop `never` race + progressRef sync)
 
@@ -53,12 +56,12 @@ Real-time 3D (ADR 006) — awaiting sign-off:
 - [x] ScrollDoorSequence — pinned scroll-driven door sequence (Apple-smooth progress, device-adaptive)
 - [x] OpeningTypesExplainer — now a real 3D viewer, single WebGL context
 - [x] UpvcConfigurator — live finish / hardware / glazing / opening
-- [x] Product detail routes for windows, doors, panels
+- [x] Product detail routes for windows and doors
 - [x] DoorwayIntro — 3D French-door page-load intro (replaces HeroCurtainIntro, which is deleted)
 - [x] USPStrip — Apple-style spec cards matching the hero (white cards, line icons, display figures)
 - [x] ProductCategoryShowcase — live 3D tiles (casement, french, fluted woodgrain slat wall); header CTA “Explore our products”
 - [x] 3D performance pass — on-demand rendering, lazy canvas creation, async shader compile + fade-in, context-loss fallback, touch-device glass downgrade (see `docs/components/three/README.md`)
-- [x] Category listings — `/products/windows`, `/products/doors`, `/products/panels` (hero 3D + locked grid); home showcase and mega menu now resolve
+- [x] Category listings — `/products/windows`, `/products/doors` (hero 3D + locked grid); home showcase and mega menu now resolve
 - [x] Hero — Apple-style 3D product carousel: copy left, live 3D unit right, 5 slides (replaces HeroCarousel on home); header always dark-on-light
 - [x] Header WhatsApp — icon in desktop nav and next to the mobile menu; opens +977 981-0058285 via `wa.me`
 - [x] Contact page — form with inline validation + dummy success; three pins on one map; layout matches home sections

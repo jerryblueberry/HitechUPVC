@@ -62,25 +62,6 @@ export const CATEGORY_PAGES: Record<ProductCategory, CategoryPageCopy> = {
     posterAlt: "White uPVC French doors — Hi-Tech uPVC Kathmandu",
     whatsappPrefill: "Hi Hi-Tech — I’d like to see the uPVC door range and request a quote.",
   },
-  panels: {
-    title: "uPVC Wall Panels in Kathmandu & Nepal",
-    description:
-      "Fluted woodgrain and smooth uPVC wall panels by Hi-Tech uPVC — feature walls without paint or timber upkeep, made in Tarakeshwar for Kathmandu and Nepal.",
-    keywords: [
-      "uPVC wall panels Kathmandu",
-      "uPVC wall panels Nepal",
-      "uPVC panel price Nepal",
-      "fluted wall panels Kathmandu",
-      "uPVC cladding Nepal",
-      "woodgrain wall panels Nepal",
-      "Hi-Tech uPVC panels",
-    ],
-    headline: "Fluted walls. No paint. No timber.",
-    body: "Smooth and woodgrain cladding for feature walls — UV-stable foil, concealed fixings, no annual varnish.",
-    caption: "Live 3D fluted slat wall · golden oak",
-    posterAlt: "Fluted golden-oak uPVC wall panels — Hi-Tech uPVC Kathmandu",
-    whatsappPrefill: "Hi Hi-Tech — I’d like to see the uPVC wall panel range and request a quote.",
-  },
 };
 
 export function categoryMetadata(category: ProductCategory): Metadata {

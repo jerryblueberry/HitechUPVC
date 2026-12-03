@@ -10,7 +10,7 @@ export const openingTypeSchema = z.enum([
   "fixed",
 ]);
 
-export const productCategorySchema = z.enum(["windows", "doors", "panels"]);
+export const productCategorySchema = z.enum(["windows", "doors"]);
 
 export const productSchema = z.object({
   slug: z.string(),
@@ -70,6 +70,7 @@ export const companySchema = z.object({
         lng: z.number(),
         mapsUrl: z.string(),
         embedUrl: z.string(),
+        phone: z.string().optional(),
       })
     ),
   }),

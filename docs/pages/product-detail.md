@@ -9,7 +9,6 @@ Deep product page with gallery, opening animation, specs, color picker, and quot
 ## Routes
 - `app/(marketing)/products/windows/[slug]/page.tsx`
 - `app/(marketing)/products/doors/[slug]/page.tsx`
-- `app/(marketing)/products/panels/[slug]/page.tsx`
 
 ## Components
 - [OpeningTypeTabs.md](../components/products/OpeningTypeTabs.md)

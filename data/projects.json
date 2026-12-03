@@ -152,22 +152,6 @@
     ]
   },
   {
-    "slug": "product-fluted-panel",
-    "title": "Fluted Wall Panel",
-    "location": "Studio",
-    "collection": "products",
-    "productCategory": "panels",
-    "description": "Woodgrain fluted panels for feature walls — the install that needs no paint.",
-    "orientation": "square",
-    "images": [
-      {
-        "src": "/images/stock/bedroom-interior.webp",
-        "alt": "Fluted woodgrain uPVC wall panel detail",
-        "orientation": "square"
-      }
-    ]
-  },
-  {
     "slug": "homestead-casement",
     "title": "Homestead Casement",
     "location": "Bhaktapur",

@@ -40,8 +40,8 @@ export default function ContactPage() {
               Visit us in Kathmandu — or send a message.
             </h1>
             <p className="mt-3 max-w-lg text-[0.9375rem] leading-relaxed text-charcoal/60 sm:mt-4 sm:text-lg">
-              Three Hi-Tech sites in the Kathmandu valley for uPVC windows,
-              doors, and panels. We also serve{" "}
+              Three Hi-Tech sites in the Kathmandu valley for uPVC windows
+              and doors. We also serve{" "}
               <Link
                 href="/service-areas/pokhara"
                 className="font-medium text-navy underline-offset-4 hover:underline"

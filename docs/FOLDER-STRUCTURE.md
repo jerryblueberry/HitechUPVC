@@ -12,8 +12,6 @@ frontend/
       products/windows/[slug]/page.tsx
       products/doors/page.tsx
       products/doors/[slug]/page.tsx
-      products/panels/page.tsx
-      products/panels/[slug]/page.tsx
       gallery/page.tsx
       about/page.tsx
       why-upvc/page.tsx
@@ -35,7 +33,7 @@ frontend/
 
   data/                             → Static JSON (CMS-ready shapes)
   lib/                              → types.ts, getData.ts, constants.ts, schemas.ts, upvc3d.ts
-  public/images/                    → windows/, doors/, panels/, gallery/, team/
+  public/images/                    → windows/, doors/, gallery/, team/
   public/hdri/                      → CC0 Poly Haven studio HDRI for 3D lighting
   docs/                             → This documentation tree
   .cursor/rules/                    → Cursor agent rules

@@ -20,8 +20,6 @@ export const IMAGES = {
   categories: {
     windows: "/images/hero/casement.webp",
     doors: "/images/hero/folding.webp",
-    /** Placeholder until owned panel photography ships */
-    panels: "/images/hero/casement.webp",
   },
 
   scrollStory: {

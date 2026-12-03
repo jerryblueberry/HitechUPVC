@@ -10,7 +10,6 @@ Static JSON shapes designed to match future CMS API responses. Components consum
 | `navigation.json` | `Navigation` | `getNavigation()` |
 | `windows.json` | `Product[]` | `getWindows()` |
 | `doors.json` | `Product[]` | `getDoors()` |
-| `panels.json` | `Product[]` | `getPanels()` |
 | `products.json` | `ProductIndexEntry[]` | `getProducts()` |
 | `colors.json` | `ColorSwatch[]` | `getColors()` |
 | `testimonials.json` | `Testimonial[]` | `getTestimonials()` |

@@ -1,7 +1,6 @@
 "use client";
 
 import { ApproachedMount } from "@/components/three/ApproachedMount";
-import { LazyUpvcPanelViewer } from "@/components/three/LazyUpvcPanelViewer";
 import { LazyUpvcViewer } from "@/components/three/LazyUpvcViewer";
 import { PreviewMotionControl, usePreviewMotion } from "@/components/three/PreviewMotionControl";
 import type { OpeningType, ProductCategory } from "@/lib/types";
@@ -9,7 +8,7 @@ import type { GlazingSlug } from "@/lib/upvc3d";
 
 interface QuotePreviewProps {
   category: ProductCategory;
-  /** Undefined for panels */
+  /** Falls back to a casement window when the style has no 3D preview */
   openingType?: OpeningType;
   finishSlug: string;
   glazingSlug: GlazingSlug;
@@ -19,14 +18,14 @@ interface QuotePreviewProps {
 
 export function QuotePreview({
   category,
-  openingType,
+  openingType = "casement",
   finishSlug,
   glazingSlug,
   title,
   detail,
 }: QuotePreviewProps) {
   const { motion, setMotion, reducedMotion } = usePreviewMotion();
-  const animated = category !== "panels" && openingType && openingType !== "fixed";
+  const animated = openingType !== "fixed";
 
   return (
     <figure
@@ -36,23 +35,19 @@ export function QuotePreview({
       }}
     >
       <ApproachedMount className="aspect-square min-[420px]:aspect-[4/3] sm:aspect-[16/9]">
-        {category === "panels" || !openingType ? (
-          <LazyUpvcPanelViewer autoPlay={!reducedMotion} className="h-full w-full" />
-        ) : (
-          <LazyUpvcViewer
-            key={`${category}-${openingType}`}
-            openingType={openingType}
-            category={category}
-            finishSlug={finishSlug}
-            glazingSlug={glazingSlug}
-            autoPlay={animated ? motion === "demo" : false}
-            open={motion === "open" ? 1 : 0}
-            interactive
-            quality="balanced"
-            className="h-full w-full"
-            posterAlt={title}
-          />
-        )}
+        <LazyUpvcViewer
+          key={`${category}-${openingType}`}
+          openingType={openingType}
+          category={category}
+          finishSlug={finishSlug}
+          glazingSlug={glazingSlug}
+          autoPlay={animated ? motion === "demo" : false}
+          open={motion === "open" ? 1 : 0}
+          interactive
+          quality="balanced"
+          className="h-full w-full"
+          posterAlt={title}
+        />
       </ApproachedMount>
 
       <figcaption className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-3 sm:p-4">
@@ -66,9 +61,7 @@ export function QuotePreview({
       </figcaption>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-end gap-3 p-3 sm:justify-between sm:p-4">
-        <p className="hidden text-[0.6875rem] text-charcoal/45 sm:block">
-          {category === "panels" ? "Fluted woodgrain finish" : "Drag to rotate"}
-        </p>
+        <p className="hidden text-[0.6875rem] text-charcoal/45 sm:block">Drag to rotate</p>
         {animated && (
           <PreviewMotionControl value={motion} onChange={setMotion} reducedMotion={reducedMotion} />
         )}

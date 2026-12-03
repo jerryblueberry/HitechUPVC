@@ -2,6 +2,7 @@
   "main": [
     { "label": "Products", "href": "/products" },
     { "label": "Why uPVC", "href": "/why-upvc" },
+    { "label": "Manufacturing", "href": "/manufacturing" },
     { "label": "Guides", "href": "/guides" },
     { "label": "Gallery", "href": "/gallery" },
     { "label": "About", "href": "/about" },
@@ -31,6 +32,7 @@
     { "label": "Products", "href": "/products" },
     { "label": "Get a Quote", "href": "/get-quote" },
     { "label": "Why uPVC", "href": "/why-upvc" },
+    { "label": "Manufacturing", "href": "/manufacturing" },
     { "label": "Guides", "href": "/guides" },
     { "label": "Gallery", "href": "/gallery" },
     { "label": "uPVC in Kathmandu", "href": "/service-areas/kathmandu" },

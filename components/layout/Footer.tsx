@@ -39,15 +39,15 @@ export function Footer({ navigation, company }: FooterProps) {
                 name={company.companyName}
                 src={company.logo}
                 className="text-2xl"
-                subClassName="text-surface/60"
+                subClassName="text-surface/75"
               />
             </p>
-            <p className="text-surface/70 text-sm leading-relaxed">
+            <p className="text-surface/90 text-sm leading-relaxed">
               {company.tagline}
             </p>
-            <p className="mt-4 text-xs leading-relaxed text-surface/50">
+            <p className="mt-4 text-[0.8125rem] leading-relaxed text-surface/70">
               Hi-Tech uPVC (Hitech uPVC) is part of Hi-Tech Group Nepal —
-              uPVC windows, doors, and panels manufactured in Tarakeshwar,
+              uPVC windows and doors manufactured in Tarakeshwar,
               Kathmandu.
             </p>
           </div>
@@ -59,7 +59,7 @@ export function Footer({ navigation, company }: FooterProps) {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-surface/70 hover:text-gold transition-colors"
+                    className="text-sm text-surface/85 hover:text-gold transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -70,30 +70,57 @@ export function Footer({ navigation, company }: FooterProps) {
 
           <div>
             <p className="eyebrow mb-4 text-gold">Contact</p>
-            <ul className="space-y-2 text-sm text-surface/70">
-              {company.contact.phones.map((phone) => (
+            <ul className="space-y-1.5 text-sm text-surface/85">
+              {company.contact.phones.map((phone, i) => (
                 <li key={phone}>
-                  <a href={telHref(phone)} className="hover:text-gold">
+                  <a
+                    href={telHref(phone)}
+                    className={`tabular-nums transition-colors hover:text-gold ${
+                      i === 0 ? "font-medium text-surface" : ""
+                    }`}
+                  >
                     {phone}
                   </a>
+                  {i === 0 && (
+                    <span className="ml-2 text-xs uppercase tracking-[0.1em] text-surface/60">
+                      Main
+                    </span>
+                  )}
                 </li>
               ))}
               {company.contact.emails.map((email) => (
                 <li key={email}>
-                  <a href={`mailto:${email}`} className="hover:text-gold break-all">
+                  <a
+                    href={`mailto:${email}`}
+                    className="break-all transition-colors hover:text-gold"
+                  >
                     {email}
                   </a>
                 </li>
               ))}
+            </ul>
+
+            <p className="eyebrow mb-3 mt-7 text-gold">Our sites</p>
+            <ul className="space-y-4 text-sm">
               {company.contact.addresses.map((addr) => (
                 <li key={addr.label}>
+                  <p className="font-medium text-surface">{addr.label}</p>
+                  <p className="mt-0.5 leading-relaxed text-surface/80">{addr.address}</p>
+                  {addr.phone && (
+                    <a
+                      href={telHref(addr.phone)}
+                      className="mt-0.5 inline-block tabular-nums text-surface/90 transition-colors hover:text-gold"
+                    >
+                      {addr.phone}
+                    </a>
+                  )}
                   <a
                     href={addr.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-gold"
+                    className="mt-0.5 block text-gold transition-colors hover:text-surface"
                   >
-                    {addr.label} — {addr.address}
+                    Directions <span aria-hidden>↗</span>
                   </a>
                 </li>
               ))}
@@ -106,7 +133,7 @@ export function Footer({ navigation, company }: FooterProps) {
               {company.certifications.map((cert) => (
                 <li
                   key={cert}
-                  className="text-xs px-3 py-1 rounded-full border border-surface/20 text-surface/80"
+                  className="text-xs px-3 py-1 rounded-full border border-surface/30 text-surface/90"
                 >
                   {cert}
                 </li>
@@ -115,7 +142,7 @@ export function Footer({ navigation, company }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-surface/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-surface/50">
+        <div className="mt-12 pt-8 border-t border-surface/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-surface/70">
           <p>© {new Date().getFullYear()} {company.companyName}. All rights reserved.</p>
           <p className="inline-flex items-center gap-1.5">
             Made with

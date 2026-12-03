@@ -34,7 +34,7 @@ Audit: [HOME-PAGE-REVIEW.md](../HOME-PAGE-REVIEW.md)
 
 - `company.json` — hero, usps, stats, process, contact
 - `testimonials.json`, `projects.json`
-- `windows.json` / `doors.json` / `panels.json` — category counts
+- `windows.json` / `doors.json` — category counts
 
 ## SEO / a11y notes
 

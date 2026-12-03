@@ -4,7 +4,7 @@ Owner: agent
 Last reviewed: 2026-09-27
 
 ## Purpose
-Browse Hi-Tech uPVC windows, doors, and panels. Filter by category, opening type, and finish. Uses existing 3D/PNG assets — product `heroImage` JPGs are not in `/public` yet.
+Browse Hi-Tech uPVC windows and doors. Filter by category, opening type, and finish. Uses existing 3D/PNG assets — product `heroImage` JPGs are not in `/public` yet.
 
 ## Route
 `app/(marketing)/products/page.tsx`
@@ -20,9 +20,9 @@ Browse Hi-Tech uPVC windows, doors, and panels. Filter by category, opening type
 
 ## Design Decisions
 - First band: `page-top`, company hero copy + live casement 3D
-- Three family jumps go to `/products/windows`, `/products/doors`, `/products/panels`
+- Three family jumps go to `/products/windows`, and `/products/doors`
 - Sticky filter chips; grid 1 / 2 / 3 columns
-- Window/door cards use opening-type PNGs; panel cards use a fluted-slat poster (no hero JPGs)
+- Window/door cards use opening-type PNGs (no hero JPGs)
 - Quote CTAs go to `/contact` until the Get Quote form ships
 
 ## Review Checklist

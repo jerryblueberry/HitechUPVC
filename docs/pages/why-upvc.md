@@ -11,7 +11,7 @@ Convince homeowners, builders, and architects in Nepal that uPVC is a smarter ch
 
 ## Design Decisions
 - Same Apple-style language as home: `page-top` first band, gold eyebrow, display headings, white cards with hairline + offset shadow
-- Reuse live 3D (casement / french / panels) and existing photography — no new downloaded models
+- Reuse live 3D (casement / french) and existing photography — no new downloaded models
 - Comparison as three cards, not a cramped table (a compact HTML table sits underneath for crawlers)
 - FAQ is native `<details>` (no JS); FAQPage + BreadcrumbList JSON-LD
 - CTAs go to `/contact` and WhatsApp (Get Quote route still 404)
@@ -21,7 +21,7 @@ Convince homeowners, builders, and architects in Nepal that uPVC is a smarter ch
 2. What is uPVC — same live casement 3D studio as the hero
 3. uPVC vs wood / aluminium / local
 4. Built for Kathmandu
-5. Our solutions (windows, doors, panels)
+5. Our solutions (windows, doors)
 6. Visual proof — existing before/after + project teaser
 7. FAQ
 8. CTA

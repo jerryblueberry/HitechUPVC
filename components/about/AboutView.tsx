@@ -4,6 +4,7 @@ import { CTASection } from "@/components/home/CTASection";
 import { StatsCounter } from "@/components/home/StatsCounter";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
+import { telHref } from "@/lib/constants";
 import type { AboutContent, AboutValueIcon, Company } from "@/lib/types";
 
 interface AboutViewProps {
@@ -273,6 +274,14 @@ export function AboutView({ about, company }: AboutViewProps) {
                     {site.label}
                   </h3>
                   <p className="mt-1 text-sm font-medium text-charcoal/75">{site.address}</p>
+                  {site.phone && (
+                    <a
+                      href={telHref(site.phone)}
+                      className="mt-1 text-sm font-medium tabular-nums text-navy transition-colors hover:text-gold"
+                    >
+                      {site.phone}
+                    </a>
+                  )}
                   <p className="mt-4 flex-1 text-sm leading-relaxed text-charcoal/60">
                     {site.description}
                   </p>

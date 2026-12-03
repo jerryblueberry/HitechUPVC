@@ -6,7 +6,7 @@ import { absoluteUrl, getSiteUrl, pageMetadata } from "@/lib/seo";
 
 const TITLE = "uPVC Window & Door Projects in Kathmandu";
 const DESCRIPTION =
-  "Real Hi-Tech uPVC installations across Kathmandu, our Tarakeshwar factory floor, and finished windows, doors, and panels — see the work before you get a quote.";
+  "Real Hi-Tech uPVC installations across Kathmandu, our Tarakeshwar factory floor, and finished windows and doors — see the work before you get a quote.";
 
 export const metadata: Metadata = pageMetadata(TITLE, DESCRIPTION, "/gallery", undefined, {
   keywords: [

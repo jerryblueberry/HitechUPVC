@@ -43,13 +43,13 @@ Brand spellings live in `BRAND_ALIASES` (`lib/seo.ts`) and feed Organization `al
 | `/` | uPVC windows & doors Kathmandu, Nepal; Hi-Tech / Hitech uPVC |
 | `/products/windows` | uPVC windows Kathmandu / Nepal / price |
 | `/products/doors` | uPVC doors Kathmandu / Nepal / price |
-| `/products/panels` | uPVC wall panels Kathmandu / Nepal |
 | `/products/*/[slug]` | `<product> uPVC <type>, Kathmandu` |
 | `/service-areas/*` | uPVC windows & doors in Kathmandu / Lalitpur / Bhaktapur / Pokhara |
 | `/why-upvc` | uPVC vs wood / aluminium, best windows for Kathmandu |
 | `/guides` + `/guides/[slug]` | Long-tail Q&A: price, vs aluminium/wood, climate, lifespan, door choice |
 | `/get-quote` | uPVC window / door price Nepal |
 | `/about` | uPVC manufacturer / company Kathmandu; Hi-Tech Group Nepal |
+| `/manufacturing` | uPVC manufacturer / factory Kathmandu & Nepal; uPVC window / door / profile manufacturer; glass processing Kathmandu |
 
 Titles use the `%s | Hi-Tech uPVC` template — keep the page part under ~45 characters. Keep **uPVC** spelling consistent in titles, schema, and visible copy; misspellings (Hitech, High Tech) belong only in `alternateName`, keywords, and the footer brand line.
 
@@ -58,7 +58,7 @@ Titles use the `%s | Hi-Tech uPVC` template — keep the page part under ~45 cha
 ## 3. Google Business Profile & NAP
 
 1. Claim / optimize GBP for **Head Office & Factory — Bihani Chowk, Tarakeshwar**.
-2. Name, address, phone must match [data/company.json](../data/company.json) and on-page LocalBusiness JSON-LD.
+2. Name, address, phone must match [data/company.json](../data/company.json) and on-page LocalBusiness JSON-LD. Main number is `phones[0]` (+977 985-1033536); Hitech Glass (Lambagar) lists its own `phone` (+977 981-0058285) on its address entry.
 3. Categories: window installation service / door supplier (as available).
 4. Photos: factory, installs, finished openings; link website + WhatsApp.
 

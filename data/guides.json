@@ -114,7 +114,7 @@
     "relatedHrefs": [
       { "href": "/why-upvc", "label": "Why uPVC" },
       { "href": "/products/doors", "label": "uPVC doors" },
-      { "href": "/products/panels", "label": "Wall panels" }
+      { "href": "/products/windows", "label": "uPVC windows" }
     ],
     "sections": [
       {
@@ -127,7 +127,7 @@
       },
       {
         "heading": "Keeping a timber aesthetic",
-        "body": "Hi-Tech offers woodgrain foils such as golden oak on windows, doors, and wall panels. You get the warm look of timber with sealed multi-chamber performance for dust and noise."
+        "body": "Hi-Tech offers woodgrain foils such as golden oak on windows and doors. You get the warm look of timber with sealed multi-chamber performance for dust and noise."
       }
     ],
     "faqs": [

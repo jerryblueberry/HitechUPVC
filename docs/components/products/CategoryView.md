@@ -13,7 +13,7 @@ Compose a category listing: breadcrumb, hero + 3D, locked ProductGrid, sibling f
 ## Implementation Notes
 - File: `components/products/CategoryView.tsx`
 - Server component; grid is the only client island
-- Windows → casement 3D; doors → French 3D; panels → fluted slat wall
+- Windows → casement 3D; doors → French 3D
 
 ## Review Checklist
 - [x] First band uses `page-top`

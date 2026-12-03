@@ -49,7 +49,6 @@ const NEPAL_MOBILE = /^9[678]\d{8}$/;
 const PRODUCT_ICONS: Record<QuoteProductId, string> = {
   windows: "M4 4h16v16H4V4Zm8 0v16M4 12h16",
   doors: "M6 3h12v18H6V3Zm9 9.5v1",
-  panels: "M4 4h16v16H4V4Zm4 0v16m4-16v16m4-16v16",
 };
 
 const SELECT_CHEVRON = {
@@ -213,7 +212,7 @@ function buildMessage(content: QuoteContent, draft: Draft, reference: string) {
       `${productLabel(content, opening.product)} — ${opening.style}`,
       sizeLabel(opening, draft.unit),
       `Qty ${opening.quantity}`,
-      opening.product !== "panels" ? `Glass: ${opening.glass}` : null,
+      `Glass: ${opening.glass}`,
       opening.color,
     ].filter(Boolean);
     lines.push(`${index + 1}. ${parts.join(" · ")}`);
@@ -571,7 +570,7 @@ export function QuoteBuilder({ content, colors, whatsapp }: QuoteBuilderProps) {
                           finishSlug={finishSlugByName[opening.color] ?? "white"}
                           glazingSlug={content.glassPreviews[opening.glass] ?? "clear"}
                           title={`${opening.style} ${product.label.toLowerCase().replace(/s$/, "")}`}
-                          detail={opening.product === "panels" ? "Woodgrain" : opening.color}
+                          detail={opening.color}
                         />
                       ) : (
                         <button
@@ -637,22 +636,20 @@ export function QuoteBuilder({ content, colors, whatsapp }: QuoteBuilderProps) {
                       </div>
                     </div>
 
-                    <div className={`mt-5 grid gap-4 ${opening.product !== "panels" ? "sm:grid-cols-2" : ""}`}>
-                      {opening.product !== "panels" && (
-                        <label className="block text-sm font-medium text-charcoal">
-                          Glass
-                          <select
-                            value={opening.glass}
-                            onChange={(event) => updateOpening(opening.id, { glass: event.target.value })}
-                            className={`${selectClass(false)} bg-white`}
-                            style={SELECT_CHEVRON}
-                          >
-                            {content.glass.map((glass) => (
-                              <option key={glass}>{glass}</option>
-                            ))}
-                          </select>
-                        </label>
-                      )}
+                    <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                      <label className="block text-sm font-medium text-charcoal">
+                        Glass
+                        <select
+                          value={opening.glass}
+                          onChange={(event) => updateOpening(opening.id, { glass: event.target.value })}
+                          className={`${selectClass(false)} bg-white`}
+                          style={SELECT_CHEVRON}
+                        >
+                          {content.glass.map((glass) => (
+                            <option key={glass}>{glass}</option>
+                          ))}
+                        </select>
+                      </label>
                       <fieldset>
                         <legend className="text-sm font-medium text-charcoal">
                           Frame colour <span className="font-normal text-charcoal/45">· {opening.color}</span>
@@ -847,7 +844,7 @@ export function QuoteBuilder({ content, colors, whatsapp }: QuoteBuilderProps) {
                         {productLabel(content, opening.product)} — {opening.style}
                       </p>
                       <p className="mt-1 text-sm text-charcoal/55">
-                        {[sizeLabel(opening, draft.unit), opening.product !== "panels" ? `Glass: ${opening.glass}` : null, opening.color]
+                        {[sizeLabel(opening, draft.unit), `Glass: ${opening.glass}`, opening.color]
                           .filter(Boolean)
                           .join(" · ")}
                       </p>

@@ -15,7 +15,7 @@ Hover lift + media scale 1.04; parent grid handles layout reflow.
 
 ## Implementation Notes
 - File: `components/products/ProductCard.tsx`
-- Media from `productCardImage()` (PNG cutouts). Panels use a CSS fluted poster — `heroImage` JPGs are not in `/public`.
+- Media from `productCardImage()` (PNG cutouts). `heroImage` JPGs are not in `/public`.
 - Links to `/products/{category}/{slug}` (detail routes exist).
 
 ## Review Checklist

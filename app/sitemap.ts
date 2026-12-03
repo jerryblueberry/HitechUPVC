@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 import {
   getDoors,
   getGuides,
-  getPanels,
   getServiceAreas,
   getWindows,
 } from "@/lib/getData";
@@ -13,7 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const products = [
     ...getWindows().map((product) => `/products/windows/${product.slug}`),
     ...getDoors().map((product) => `/products/doors/${product.slug}`),
-    ...getPanels().map((product) => `/products/panels/${product.slug}`),
   ];
   const serviceAreas = getServiceAreas().map(
     (area) => `/service-areas/${area.slug}`
@@ -27,8 +25,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/products"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: absoluteUrl("/products/windows"), lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: absoluteUrl("/products/doors"), lastModified: now, changeFrequency: "weekly", priority: 0.85 },
-    { url: absoluteUrl("/products/panels"), lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: absoluteUrl("/gallery"), lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    { url: absoluteUrl("/manufacturing"), lastModified: now, changeFrequency: "monthly", priority: 0.85 },
     { url: absoluteUrl("/about"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/contact"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/get-quote"), lastModified: now, changeFrequency: "monthly", priority: 0.85 },

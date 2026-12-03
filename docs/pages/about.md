@@ -1,26 +1,25 @@
 # About Page
 Status: review
 Owner: agent
-Last reviewed: 2026-09-27
+Last reviewed: 2026-12-03
 
 ## Purpose
-Company story, manufacturing process, certifications, and team. Builds trust for B2B and homeowner buyers.
+Company story, services, the three Kathmandu-valley sites, principles, and service areas. Builds
+trust for B2B and homeowner buyers.
 
 ## Route
-`app/(marketing)/about/page.tsx`
+`app/(marketing)/about/page.tsx` → `components/about/AboutView.tsx`
 
 ## Current state
-Coming-soon placeholder (`ComingSoon`) so `/about` does not 404. Story/team still backlog.
+Live. Copy lives in `data/about.json`; stats and addresses come from `data/company.json`.
+Site cards show each location's phone (`address.phone`, e.g. Hitech Glass +977 981-0058285).
+The services grid links to `/manufacturing` (uPVC manufacturing + glass processing cards).
 
 ## Data Sources
-- `company.json` — stats, certifications, story
-- `team.json`
-
-## Design Decisions
-- Placeholder: `page-top`, links to Why uPVC + Contact
-- Finished page: alternating image/text, certification badges, team grid
+- `about.json` — hero, story, services, sites, values, service areas, CTA
+- `company.json` — stats, contact addresses and phones
 
 ## Review Checklist
-- [x] `/about` renders a clean coming-soon page
-- [ ] Company stats from JSON
-- [ ] Team cards use RevealOnScroll
+- [x] `/about` renders the full page with JSON-LD
+- [x] Company stats from JSON
+- [ ] Team cards (backlog)

@@ -3,9 +3,9 @@ import { ProductsView } from "@/components/products/ProductsView";
 import { getColors, getCompany, getProducts } from "@/lib/getData";
 import { absoluteUrl, getSiteUrl, pageMetadata } from "@/lib/seo";
 
-const TITLE = "uPVC Windows, Doors & Panels in Nepal";
+const TITLE = "uPVC Windows & Doors in Nepal";
 const DESCRIPTION =
-  "Browse Hi-Tech uPVC windows, doors, and wall panels — sliding, casement, tilt & turn, French, and folding systems made to measure in Tarakeshwar for Kathmandu and across Nepal.";
+  "Browse Hi-Tech uPVC windows and doors — sliding, casement, tilt & turn, French, and folding systems made to measure in Tarakeshwar for Kathmandu and across Nepal.";
 
 export const metadata: Metadata = pageMetadata(TITLE, DESCRIPTION, "/products", undefined, {
   keywords: [
@@ -13,7 +13,6 @@ export const metadata: Metadata = pageMetadata(TITLE, DESCRIPTION, "/products", 
     "uPVC doors Kathmandu",
     "uPVC windows Nepal",
     "uPVC doors Nepal",
-    "uPVC panels Nepal",
     "uPVC products Nepal",
     "made to measure windows Nepal",
     "Hi-Tech uPVC products",

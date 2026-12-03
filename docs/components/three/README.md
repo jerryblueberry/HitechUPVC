@@ -12,12 +12,11 @@ are no downloaded models.
 
 | File | Role |
 |------|------|
-| `geometry.ts` | Extruded profile rings, chamfered slabs, fluted wall panel, procedural woodgrain. Cached by parameter signature. |
+| `geometry.ts` | Extruded profile rings, chamfered slabs, procedural woodgrain. Cached by parameter signature. |
 | `materials.ts` | uPVC / hardware / glass / gasket / threshold materials as disposable hooks |
 | `UpvcHardware.tsx` | Lever handles, hinges, letterplate. Lever exposed as a ref for per-frame rotation. |
 | `UpvcUnit.tsx` | Full unit assembly + the six opening rigs |
 | `UpvcStage.tsx` | Canvas, HDRI lighting, contact shadow, WebGL/reduced-motion fallbacks |
-| `UpvcPanelViewer.tsx` | Fluted woodgrain slat wall (tight vertical ribs, cropped like an installed feature wall) |
 | `PointerFollow.tsx` | Turns its children toward the cursor (window-wide, no drag); off under reduced motion |
 | `FitCamera.tsx` | Frames a unit of known size, solving both vertical and horizontal FOV |
 | `UpvcViewer.tsx` | Self-framing viewer (explainer + configurator) |

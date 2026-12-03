@@ -35,6 +35,19 @@ export function ContactExperience({
               WhatsApp is the fastest reply.
             </h2>
             <ul className="mt-5 space-y-3 sm:mt-6 sm:space-y-4">
+              {phones[0] && (
+                <li className="min-w-0">
+                  <p className="text-[0.6875rem] uppercase tracking-[0.12em] text-charcoal/50">
+                    Main number
+                  </p>
+                  <a
+                    href={telHref(phones[0])}
+                    className="mt-0.5 block font-display text-xl tracking-tight text-navy tabular-nums hover:text-gold sm:text-2xl"
+                  >
+                    {phones[0]}
+                  </a>
+                </li>
+              )}
               <li className="flex min-w-0 items-center gap-3">
                 <WhatsAppLink number={whatsapp} buttonClassName="h-10 w-10 shrink-0 sm:h-11 sm:w-11" />
                 <a
@@ -46,7 +59,7 @@ export function ContactExperience({
                   {whatsapp}
                 </a>
               </li>
-              {phones.map((phone) => (
+              {phones.slice(1).map((phone) => (
                 <li key={phone} className="min-w-0">
                   <a
                     href={telHref(phone)}
@@ -99,6 +112,15 @@ export function ContactExperience({
                         <span className="mt-1 block text-sm leading-relaxed text-charcoal/60">
                           {loc.address}
                         </span>
+                        {loc.phone && (
+                          <a
+                            href={telHref(loc.phone)}
+                            onClick={(event) => event.stopPropagation()}
+                            className="mt-1 block text-sm font-medium tabular-nums text-charcoal/80 hover:text-navy"
+                          >
+                            {loc.phone}
+                          </a>
+                        )}
                         <a
                           href={loc.mapsUrl}
                           target="_blank"

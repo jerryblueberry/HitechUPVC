@@ -16,7 +16,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: company.companyName,
     short_name: "Hi-Tech uPVC",
     description:
-      "uPVC windows, doors, and panels made in Nepal by Hi-Tech uPVC Profile Industries.",
+      "uPVC windows and doors made in Nepal by Hi-Tech uPVC Profile Industries.",
     start_url: "/",
     display: "standalone",
     background_color: SURFACE,

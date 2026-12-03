@@ -13,19 +13,16 @@ export const OPENING_TYPE_LABELS: Record<OpeningType, string> = {
 export const CATEGORY_LABELS: Record<ProductCategory, string> = {
   windows: "Windows",
   doors: "Doors",
-  panels: "Panels",
 };
 
 export const CATEGORY_PATHS: Record<ProductCategory, string> = {
   windows: "/products/windows",
   doors: "/products/doors",
-  panels: "/products/panels",
 };
 
 export const CATEGORY_BLURBS: Record<ProductCategory, string> = {
   windows: "Sliding, casement, tilt & turn — made to measure.",
   doors: "French, sliding, and folding for indoor-outdoor living.",
-  panels: "Fluted woodgrain wall panels — the feature wall, no paint.",
 };
 
 /** `wa.me` requires digits only, no plus or spaces. */

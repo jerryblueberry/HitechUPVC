@@ -54,22 +54,5 @@
     "openingType": "folding",
     "heroImage": "/images/doors/folding-hero.jpg",
     "colors": ["white", "anthracite-grey"]
-  },
-  {
-    "slug": "cladding-smooth",
-    "category": "panels",
-    "name": "Smooth Cladding",
-    "shortDescription": "Clean, contemporary facade panels with smooth matte finish.",
-    "heroImage": "/images/panels/smooth-hero.jpg",
-    "colors": ["white", "anthracite-grey"]
-  },
-  {
-    "slug": "cladding-woodgrain",
-    "category": "panels",
-    "name": "Woodgrain Cladding",
-    "shortDescription": "Authentic woodgrain foil finish without the maintenance of timber.",
-    "heroImage": "/images/panels/woodgrain-hero.jpg",
-    "colors": ["golden-oak"],
-    "badges": ["Eco-Friendly"]
   }
 ]

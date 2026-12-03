@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { trackQuoteClick } from "@/lib/analytics";
+import { telHref } from "@/lib/constants";
 import type { Navigation } from "@/lib/types";
 import { ChevronDown, MegaMenu } from "./MegaMenu";
 import { MobileNav } from "./MobileNav";
@@ -16,10 +17,12 @@ interface HeaderProps {
   companyName: string;
   logo: string;
   whatsapp: string;
+  /** Primary phone — first number in `company.contact.phones`. */
+  phone: string;
   tagline: string;
 }
 
-export function Header({ navigation, companyName, logo, whatsapp, tagline }: HeaderProps) {
+export function Header({ navigation, companyName, logo, whatsapp, phone, tagline }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -130,6 +133,27 @@ export function Header({ navigation, companyName, logo, whatsapp, tagline }: Hea
                 </Link>
               )
             )}
+            <a
+              href={telHref(phone)}
+              aria-label={`Call ${phone}`}
+              className="inline-flex items-center gap-2 text-sm font-medium text-charcoal/80 transition-colors duration-300 hover:text-navy"
+              onMouseEnter={() => setMegaOpen(false)}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden
+              >
+                <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />
+              </svg>
+              <span className="hidden xl:inline tabular-nums">{phone}</span>
+            </a>
             <span onMouseEnter={() => setMegaOpen(false)}>
               <WhatsAppLink number={whatsapp} buttonClassName="h-10 w-10" />
             </span>
@@ -179,6 +203,7 @@ export function Header({ navigation, companyName, logo, whatsapp, tagline }: Hea
         isOpen={mobileOpen}
         onClose={() => setMobileOpen(false)}
         whatsapp={whatsapp}
+        phone={phone}
         navigation={navigation}
         companyName={companyName}
         logo={logo}

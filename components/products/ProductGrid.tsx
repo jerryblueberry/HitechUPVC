@@ -85,8 +85,6 @@ export function ProductGrid({ products, colors, lockedCategory }: ProductGridPro
 
   const visible = useMemo(() => {
     return products.filter((product) => {
-      // Panels are no longer shown in the public catalogue.
-      if (product.category === "panels") return false;
       if (category !== "all" && product.category !== category) return false;
       if (opening && product.openingType !== opening) return false;
       if (finish && !product.colors.includes(finish)) return false;

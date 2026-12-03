@@ -4,12 +4,11 @@ Owner: agent
 Last reviewed: 2026-09-27
 
 ## Purpose
-Dedicated `/products/windows`, `/products/doors`, and `/products/panels` listings. Same studio language as the products overview, scoped to one family.
+Dedicated `/products/windows`, and `/products/doors` listings. Same studio language as the products overview, scoped to one family.
 
 ## Routes
 - `app/(marketing)/products/windows/page.tsx`
 - `app/(marketing)/products/doors/page.tsx`
-- `app/(marketing)/products/panels/page.tsx`
 
 ## Components
 - `components/products/CategoryListing.tsx`
@@ -20,7 +19,7 @@ Dedicated `/products/windows`, `/products/doors`, and `/products/panels` listing
 ## Data Sources
 - `getProducts()`, `getColors()`, `getCompany()`
 - Copy + metadata: `lib/categoryPages.ts`
-- 3D: `WhyStudioViewer` (casement / French / fluted panel)
+- 3D: `WhyStudioViewer` (casement / French)
 
 ## Design Decisions
 - First band: `page-top`, category headline + matching live 3D

@@ -6,6 +6,7 @@ import { USPStrip } from "@/components/home/USPStrip";
 import { ProductCategoryShowcase } from "@/components/home/ProductCategoryShowcase";
 import { OpeningTypesExplainer } from "@/components/home/OpeningTypesExplainer";
 import { ProcessTimeline } from "@/components/home/ProcessTimeline";
+import { ManufacturingShowcase } from "@/components/home/ManufacturingShowcase";
 import { ProofChapter } from "@/components/home/ProofChapter";
 import { CTASection } from "@/components/home/CTASection";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -14,6 +15,7 @@ import { whatsappHref } from "@/lib/constants";
 import {
   getCompany,
   getDoors,
+  getManufacturing,
   getProjects,
   getTestimonials,
   getWindows,
@@ -22,7 +24,7 @@ import { absoluteUrl, CORE_KEYWORDS, getSiteUrl, pageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = pageMetadata(
   "uPVC Windows & Doors in Kathmandu, Nepal | Hi-Tech uPVC",
-  "Hi-Tech uPVC (Hitech uPVC) manufactures uPVC windows, doors, and panels at its Tarakeshwar factory — installed across Kathmandu, Lalitpur, Bhaktapur, Pokhara, and Nepal. Free site measurement.",
+  "Hi-Tech uPVC (Hitech uPVC) manufactures uPVC windows and doors at its Tarakeshwar factory — installed across Kathmandu, Lalitpur, Bhaktapur, Pokhara, and Nepal. Free site measurement.",
   "/",
   undefined,
   { keywords: CORE_KEYWORDS, absoluteTitle: true }
@@ -39,7 +41,7 @@ function HomePageJsonLd() {
         url: absoluteUrl("/"),
         name: `uPVC Windows & Doors in Kathmandu, Nepal | ${company.companyName}`,
         description:
-          "Hi-Tech uPVC Profile Industries (Hitech uPVC) manufactures and installs made-to-measure uPVC windows, doors, and panels in Kathmandu and across Nepal.",
+          "Hi-Tech uPVC Profile Industries (Hitech uPVC) manufactures and installs made-to-measure uPVC windows and doors in Kathmandu and across Nepal.",
         inLanguage: "en-NP",
         isPartOf: { "@id": `${getSiteUrl()}/#website` },
         about: { "@id": `${getSiteUrl()}/#organization` },
@@ -68,6 +70,10 @@ export default function HomePage() {
       />
       <OpeningTypesExplainer />
       <ProcessTimeline process={company.process} />
+      <ManufacturingShowcase
+        content={getManufacturing()}
+        businessYears={company.stats.yearsInBusiness}
+      />
       <ProofChapter
         testimonials={testimonials}
         stats={company.stats}

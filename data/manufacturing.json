@@ -1,0 +1,173 @@
+{
+  "manufacturingYears": 9,
+  "seo": {
+    "title": "uPVC Manufacturer in Kathmandu, Nepal",
+    "description": "Hi-Tech uPVC Profile Industries has manufactured uPVC windows, doors, profiles, and processed glass for 9 years at its own Tarakeshwar factory, Lambagar glass unit, and Tokha workshop. See what we make and how.",
+    "keywords": [
+      "uPVC manufacturer Kathmandu",
+      "uPVC manufacturer Nepal",
+      "uPVC window manufacturer Nepal",
+      "uPVC door manufacturer Nepal",
+      "uPVC profile manufacturer Nepal",
+      "uPVC factory Kathmandu",
+      "uPVC factory Tarakeshwar",
+      "uPVC fabrication Kathmandu",
+      "glass processing Kathmandu",
+      "double glazing manufacturer Nepal",
+      "Hitech uPVC factory"
+    ]
+  },
+  "hero": {
+    "eyebrow": "Manufacturing",
+    "title": "We make what we install — 9 years of uPVC manufacturing in Kathmandu.",
+    "body": "Hi-Tech uPVC Profile Industries is not a trading shop. We cut, weld, glaze, and finish uPVC windows and doors in our own Tarakeshwar factory, process glass at Hitech Glass in Lambagar, and fabricate and display units at our Tokha workshop.",
+    "image": "/images/stock/workshop-tools.webp",
+    "imageAlt": "Fabricator welding at a workshop bench with sparks in the foreground",
+    "imageCaption": "Welded, cleaned, and checked in-house before any frame leaves the factory."
+  },
+  "intro": {
+    "eyebrow": "Why it matters",
+    "title": "One roof from profile to finished unit.",
+    "paragraphs": [
+      "For more than 20 years the Hi-Tech group has served Nepali homes and builders. For the last 9 of them, uPVC manufacturing has been the core of what we do: profile processing, frame fabrication, glass preparation, and installation, all under our own supervision.",
+      "Making our own units means we control the measurements, the welds, the glazing, and the finish. If something needs to change, the people who built it are a short drive away, not a middleman."
+    ]
+  },
+  "types": {
+    "eyebrow": "What we manufacture",
+    "title": "Four product lines, made to measure.",
+    "body": "Every unit is built to the size of your opening, in the colour and glazing you choose.",
+    "items": [
+      {
+        "id": "windows",
+        "title": "uPVC windows",
+        "body": "Sliding, casement, and tilt & turn windows built on multi-chamber profiles with weather-tight gaskets and double glazing options.",
+        "features": ["Sliding", "Casement", "Tilt & turn", "Fixed lights"],
+        "href": "/products/windows",
+        "image": "/images/hero/sliding.webp",
+        "imageAlt": "White uPVC sliding window",
+        "fit": "contain"
+      },
+      {
+        "id": "doors",
+        "title": "uPVC doors",
+        "body": "French, sliding, and folding doors with multi-point locking, for balconies, patios, and entrances.",
+        "features": ["French", "Sliding", "Folding / bi-fold", "Entrance"],
+        "href": "/products/doors",
+        "image": "/images/hero/folding.webp",
+        "imageAlt": "White uPVC four-panel folding door",
+        "fit": "contain"
+      },
+      {
+        "id": "profiles",
+        "title": "uPVC profiles",
+        "body": "UV-stable, multi-chamber profile systems processed at our factory: cut, reinforced, and welded into frames for each opening.",
+        "features": ["Multi-chamber", "UV-stable", "Steel-reinforced where required"],
+        "href": "/why-upvc",
+        "image": "/images/hero/casement.webp",
+        "imageAlt": "White uPVC casement window frame with stepped profile",
+        "fit": "contain"
+      },
+      {
+        "id": "glass",
+        "title": "Processed glass",
+        "body": "Toughened, laminated, and double-glazed units prepared at Hitech Glass in Lambagar for safety, insulation, and noise reduction.",
+        "features": ["Toughened", "Laminated", "Double-glazed"],
+        "href": "/contact",
+        "image": "/images/stock/modern-interior.webp",
+        "imageAlt": "Large glazed panels and glass balustrade inside a modern building",
+        "fit": "cover"
+      }
+    ]
+  },
+  "process": {
+    "eyebrow": "How we make it",
+    "title": "From measurement to finished unit.",
+    "body": "Six steps run in our own premises, so each stage can be checked before the next one starts.",
+    "steps": [
+      {
+        "title": "Site measurement",
+        "description": "Our team measures the opening on site so the frame is built to fit, not trimmed to fit."
+      },
+      {
+        "title": "Profile cutting",
+        "description": "Profiles and reinforcement are cut to exact length from the approved drawing."
+      },
+      {
+        "title": "Welding & cleaning",
+        "description": "Corners are fusion-welded and cleaned for a smooth, sealed frame."
+      },
+      {
+        "title": "Hardware fitting",
+        "description": "Handles, hinges, rollers, and multi-point locks are fitted and adjusted."
+      },
+      {
+        "title": "Glazing",
+        "description": "Glass prepared at Hitech Glass is installed with gaskets and checked for fit."
+      },
+      {
+        "title": "Quality check & installation",
+        "description": "Each unit is inspected, delivered, and installed by our own fitters."
+      }
+    ]
+  },
+  "sites": {
+    "eyebrow": "Where it happens",
+    "title": "Three sites, one standard.",
+    "roles": [
+      {
+        "label": "Head Office & Factory",
+        "role": "Factory · Tarakeshwar",
+        "description": "Profile processing, frame cutting, welding, and assembly."
+      },
+      {
+        "label": "Hitech Glass",
+        "role": "Glass unit · Lambagar",
+        "description": "Toughened, laminated, and double-glazed units for every window and door."
+      },
+      {
+        "label": "Hi-Tech uPVC Windows",
+        "role": "Workshop & display · Tokha",
+        "description": "Fabrication workshop and display space where you can see finished units."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Questions",
+    "title": "About our manufacturing",
+    "items": [
+      {
+        "question": "Are you a uPVC manufacturer or a reseller?",
+        "answer": "Hi-Tech uPVC Profile Industries is a manufacturer. We have 9 years of uPVC manufacturing experience, and our units are cut, welded, glazed, and finished at our own factory in Tarakeshwar, Kathmandu, with glass prepared at our Lambagar unit."
+      },
+      {
+        "question": "Where is the Hi-Tech uPVC factory?",
+        "answer": "Our head office and factory are at Bihani Chowk, Tarakeshwar, Kathmandu. Hitech Glass is at Lambagar, Kathmandu, and our fabrication workshop and display space is in Tokha."
+      },
+      {
+        "question": "What products do you manufacture?",
+        "answer": "uPVC windows (sliding, casement, tilt & turn), uPVC doors (French, sliding, folding), uPVC profiles, and processed glass including toughened, laminated, and double-glazed units."
+      },
+      {
+        "question": "Can you make custom sizes?",
+        "answer": "Yes. Every window and door is made to the measured size of your opening. Send us your drawings or book a free site measurement in the Kathmandu valley."
+      },
+      {
+        "question": "Do you deliver outside Kathmandu?",
+        "answer": "Yes. We ship factory-fabricated units to projects across Nepal, including Pokhara and Chitwan, and can arrange installation on request."
+      },
+      {
+        "question": "How can I visit or contact the factory?",
+        "answer": "Call our main number, message us on WhatsApp, or use the contact page for phone numbers and directions to the Tarakeshwar factory, the Lambagar glass unit, and the Tokha workshop."
+      }
+    ]
+  },
+  "cta": {
+    "title": "See how your windows and doors are made.",
+    "body": "Visit the factory, ask about custom sizes, or send your drawings for an itemised quote.",
+    "primaryLabel": "Get a Free Quote",
+    "primaryHref": "/get-quote",
+    "secondaryLabel": "Visit our sites",
+    "secondaryHref": "/contact"
+  }
+}

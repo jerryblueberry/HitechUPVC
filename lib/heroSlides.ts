@@ -162,7 +162,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     eyebrow: "Hi-Tech uPVC",
     title: "Engineered for comfort. Built to last.",
     subtitle:
-      "Windows, doors, and panels crafted for modern homes and commercial projects — installed by certified experts.",
+      "Windows and doors crafted for modern homes and commercial projects — installed by certified experts.",
     badge: "Full Range",
   },
 ];

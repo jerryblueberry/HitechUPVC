@@ -4,7 +4,7 @@ Assets and copy still needed before launch. Mark items as gathered in TRACKING o
 
 ## Product Data
 
-- [ ] Full product list per category (windows / doors / panels) with slugs
+- [ ] Full product list per category (windows / doors) with slugs
 - [ ] Opening type per product (sliding, casement, tilt-turn, folding, French, bay/bow)
 - [ ] Profile system specs: frame depth, chamber count, U-value, glazing thickness
 - [ ] Available colors/finishes (foil woodgrain, RAL colors, dual-color) + swatch images

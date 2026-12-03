@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "About Us — uPVC Manufacturer in Kathmandu",
-    "description": "Hi-Tech uPVC Profile Industries (Hitech uPVC, part of Hi-Tech Group Nepal) manufactures uPVC windows, doors, and panels. From our Tarakeshwar factory, Lambagar glass unit, and Tokha workshop, we design, fabricate, and install across Nepal.",
+    "description": "Hi-Tech uPVC Profile Industries (Hitech uPVC, part of Hi-Tech Group Nepal) manufactures uPVC windows and doors. From our Tarakeshwar factory, Lambagar glass unit, and Tokha workshop, we design, fabricate, and install across Nepal.",
     "keywords": [
       "uPVC manufacturer Kathmandu",
       "uPVC manufacturer Nepal",
@@ -18,7 +18,7 @@
   "hero": {
     "eyebrow": "About us",
     "title": "Made in Kathmandu, for the way Nepal lives.",
-    "body": "Hi-Tech uPVC Profile Industries designs, fabricates, and installs uPVC windows, doors, and panels from our own sites in the Kathmandu valley — built for valley dust, monsoon rain, and cold winter mornings.",
+    "body": "Hi-Tech uPVC Profile Industries designs, fabricates, and installs uPVC windows and doors from our own sites in the Kathmandu valley — built for valley dust, monsoon rain, and cold winter mornings.",
     "image": "/images/stock/modern-home-exterior.webp",
     "imageAlt": "Modern home at dusk with large dark-framed glazed doors and windows glowing with warm interior light",
     "imageCaption": "Large-format glazing, slim dark frames — the kind of openings we build."
@@ -37,6 +37,11 @@
     "title": "From the first measurement to the last handle.",
     "items": [
       {
+        "title": "uPVC manufacturing",
+        "body": "9 years of making uPVC windows, doors, and profiles in our own Tarakeshwar factory. See what we make and how.",
+        "href": "/manufacturing"
+      },
+      {
         "title": "uPVC windows",
         "body": "Sliding, casement, and tilt & turn windows with multi-chamber profiles and double glazing for quieter, warmer rooms.",
         "href": "/products/windows"
@@ -49,7 +54,7 @@
       {
         "title": "Glass processing",
         "body": "Toughened, laminated, and double-glazed units prepared at our Lambagar glass unit for safety and insulation.",
-        "href": "/contact"
+        "href": "/manufacturing"
       },
       {
         "title": "Site measurement & installation",

@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Free uPVC Window & Door Quote in Kathmandu",
-    "description": "Build your uPVC window, door, or panel quote in minutes. List openings, sizes, glass, and colour, then send it to Hi-Tech uPVC on WhatsApp for a free, itemised price — with site measurement across the Kathmandu valley.",
+    "description": "Build your uPVC window or door quote in minutes. List openings, sizes, glass, and colour, then send it to Hi-Tech uPVC on WhatsApp for a free, itemised price — with site measurement across the Kathmandu valley.",
     "keywords": [
       "uPVC window price Kathmandu",
       "uPVC windows price Nepal",
@@ -16,7 +16,7 @@
   "hero": {
     "eyebrow": "Get a free quote",
     "title": "Build your quote in three short steps.",
-    "body": "List the windows, doors, or panels you need — rough sizes are fine. Send it on WhatsApp and we reply with a clear, itemised quote, usually the same day."
+    "body": "List the windows or doors you need — rough sizes are fine. Send it on WhatsApp and we reply with a clear, itemised quote, usually the same day."
   },
   "steps": ["Your openings", "Project details", "Review & send"],
   "products": [
@@ -41,11 +41,6 @@
         "Folding": "folding",
         "Hinged entrance": "hinged"
       }
-    },
-    {
-      "id": "panels",
-      "label": "Panels",
-      "styles": ["Wall cladding", "Partition", "Ceiling"]
     }
   ],
   "glass": [

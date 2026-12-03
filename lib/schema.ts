@@ -68,7 +68,7 @@ export function buildLocalBusinessGraph(company: Company) {
       name: `${company.companyName} — ${place.label}`,
       url: absoluteUrl("/contact"),
       image: logoUrl(company),
-      telephone: company.contact.phones[0],
+      telephone: place.phone ?? company.contact.phones[0],
       email: company.contact.emails[0],
       address: buildPostalAddress(place),
       geo: {
@@ -94,7 +94,7 @@ export function buildLocalBusinessGraph(company: Company) {
         logo: logoUrl(company),
         image: logoUrl(company),
         description:
-          "Hi-Tech uPVC Profile Industries (Hitech uPVC, part of Hi-Tech Group Nepal) manufactures and installs made-to-measure uPVC windows, doors, and wall panels — factory at Tarakeshwar, serving Kathmandu, Lalitpur, Bhaktapur, Pokhara, and across Nepal.",
+          "Hi-Tech uPVC Profile Industries (Hitech uPVC, part of Hi-Tech Group Nepal) manufactures and installs made-to-measure uPVC windows and doors — 9 years of uPVC manufacturing, factory at Tarakeshwar, serving Kathmandu, Lalitpur, Bhaktapur, Pokhara, and across Nepal.",
         slogan: company.tagline,
         telephone: company.contact.phones,
         email: company.contact.emails,
@@ -110,7 +110,6 @@ export function buildLocalBusinessGraph(company: Company) {
         knowsAbout: [
           "uPVC windows",
           "uPVC doors",
-          "uPVC wall panels",
           "uPVC profiles",
           "sliding windows",
           "casement windows",
@@ -124,7 +123,6 @@ export function buildLocalBusinessGraph(company: Company) {
         makesOffer: [
           { name: "uPVC windows", path: "/products/windows" },
           { name: "uPVC doors", path: "/products/doors" },
-          { name: "uPVC wall panels", path: "/products/panels" },
         ].map((item) => ({
           "@type": "Offer",
           itemOffered: {
@@ -135,6 +133,14 @@ export function buildLocalBusinessGraph(company: Company) {
           areaServed: AREA_SERVED,
         })),
         contactPoint: [
+          {
+            "@type": "ContactPoint",
+            telephone: company.contact.phones[0],
+            contactType: "customer service",
+            areaServed: "NP",
+            availableLanguage: ["en", "ne"],
+            url: absoluteUrl("/contact"),
+          },
           {
             "@type": "ContactPoint",
             telephone: company.contact.whatsapp,
@@ -264,14 +270,14 @@ export function buildQuotePageJsonLd(_company: Company) {
         url: absoluteUrl("/get-quote"),
         name: "Get a Free uPVC Quote",
         description:
-          "Request a free quote for made-to-measure uPVC windows, doors, and panels from Hi-Tech uPVC Profile Industries in Nepal.",
+          "Request a free quote for made-to-measure uPVC windows and doors from Hi-Tech uPVC Profile Industries in Nepal.",
         inLanguage: "en-NP",
         isPartOf: { "@id": `${getSiteUrl()}/#website` },
         about: { "@id": `${getSiteUrl()}/#organization` },
       },
       {
         "@type": "Service",
-        name: "Made-to-measure uPVC windows, doors, and panels",
+        name: "Made-to-measure uPVC windows and doors",
         provider: { "@id": `${getSiteUrl()}/#organization` },
         areaServed: AREA_SERVED,
         serviceType: "uPVC fabrication and installation",
@@ -372,7 +378,7 @@ export function buildServiceAreaJsonLd(area: {
         isPartOf: { "@id": `${getSiteUrl()}/#website` },
         about: {
           "@type": "Service",
-          name: `uPVC windows, doors, and panels in ${area.name}`,
+          name: `uPVC windows and doors in ${area.name}`,
           provider: { "@id": `${getSiteUrl()}/#organization` },
           areaServed: { "@type": "City", name: area.name },
           serviceType: "uPVC fabrication and installation",

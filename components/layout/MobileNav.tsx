@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { trackQuoteClick, trackWhatsAppClick } from "@/lib/analytics";
-import { whatsappHref } from "@/lib/constants";
+import { telHref, whatsappHref } from "@/lib/constants";
 import type { NavItem, Navigation } from "@/lib/types";
 import { ChevronDown, MegaMenu } from "./MegaMenu";
 
@@ -15,6 +15,7 @@ interface MobileNavProps {
   isOpen: boolean;
   onClose: () => void;
   whatsapp: string;
+  phone: string;
   navigation: Navigation;
   companyName: string;
   logo: string;
@@ -26,6 +27,7 @@ export function MobileNav({
   isOpen,
   onClose,
   whatsapp,
+  phone,
   navigation,
   companyName,
   logo,
@@ -157,6 +159,26 @@ export function MobileNav({
               </ul>
 
               <div className="mt-auto flex flex-col gap-2.5 pt-6">
+                <a
+                  href={telHref(phone)}
+                  onClick={onClose}
+                  className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-medium tabular-nums text-charcoal ring-1 ring-charcoal/10"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden
+                  >
+                    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />
+                  </svg>
+                  Call {phone}
+                </a>
                 <a
                   href={whatsappHref(whatsapp)}
                   target="_blank"

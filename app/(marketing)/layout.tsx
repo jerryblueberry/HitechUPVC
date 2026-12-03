@@ -19,6 +19,7 @@ export default function MarketingLayout({
         companyName={company.companyName}
         logo={company.logo}
         whatsapp={company.contact.whatsapp}
+        phone={company.contact.phones[0]}
         tagline={company.tagline}
       />
       <main className="flex-1">{children}</main>

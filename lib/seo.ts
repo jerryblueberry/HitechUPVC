@@ -25,7 +25,6 @@ export const CORE_KEYWORDS = [
   "uPVC doors Kathmandu",
   "uPVC windows Nepal",
   "uPVC doors Nepal",
-  "uPVC panels Nepal",
   "uPVC manufacturer Nepal",
   "uPVC company Kathmandu",
   "uPVC windows price Nepal",
@@ -75,7 +74,7 @@ export function defaultMetadata(): Metadata {
   const company = getCompany();
   const title = `uPVC Windows & Doors in Kathmandu, Nepal | ${BRAND_SHORT}`;
   const description =
-    "Hi-Tech uPVC (Hitech uPVC) manufactures uPVC windows, doors, and panels at its Tarakeshwar factory — installed across Kathmandu, Lalitpur, Bhaktapur, Pokhara, and Nepal. Free site measurement.";
+    "Hi-Tech uPVC (Hitech uPVC) manufactures uPVC windows and doors at its Tarakeshwar factory — installed across Kathmandu, Lalitpur, Bhaktapur, Pokhara, and Nepal. Free site measurement.";
 
   const verificationToken =
     process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
@@ -169,16 +168,16 @@ export function pageMetadata(
 }
 
 /** `"French Classic"` + `"doors"` → `"French Classic uPVC Door, Kathmandu"`. */
-export function productSeoTitle(name: string, category: "windows" | "doors" | "panels") {
-  const noun = { windows: "Window", doors: "Door", panels: "Wall Panel" }[category];
+export function productSeoTitle(name: string, category: "windows" | "doors") {
+  const noun = { windows: "Window", doors: "Door" }[category];
   return `${name} uPVC ${noun}, Kathmandu`;
 }
 
 export function productSeoKeywords(
   name: string,
-  category: "windows" | "doors" | "panels"
+  category: "windows" | "doors"
 ): string[] {
-  const plural = { windows: "windows", doors: "doors", panels: "wall panels" }[category];
+  const plural = { windows: "windows", doors: "doors" }[category];
   return [
     `${name} uPVC`,
     `uPVC ${plural} Kathmandu`,

@@ -1,4 +1,4 @@
-export type ProductCategory = "windows" | "doors" | "panels";
+export type ProductCategory = "windows" | "doors";
 
 export type OpeningType =
   | "sliding"
@@ -147,6 +147,8 @@ export interface CompanyAddress {
   mapsUrl: string;
   /** Google Maps embed URL — no API key (`maps/embed?pb=` or `output=embed`). */
   embedUrl: string;
+  /** Location-specific phone; omitted locations fall back to `contact.phones[0]`. */
+  phone?: string;
 }
 
 export interface Company {
@@ -173,7 +175,7 @@ export interface Company {
   process: { step: number; title: string; description: string }[];
 }
 
-export type QuoteProductId = "windows" | "doors" | "panels";
+export type QuoteProductId = "windows" | "doors";
 
 export interface QuoteContent {
   seo: { title: string; description: string; keywords: string[] };
@@ -183,7 +185,7 @@ export interface QuoteContent {
     id: QuoteProductId;
     label: string;
     styles: string[];
-    /** Style label → 3D opening type; panels use the fluted panel viewer instead */
+    /** Style label → 3D opening type */
     previews?: Record<string, OpeningType>;
   }[];
   glass: string[];
@@ -247,6 +249,49 @@ export interface AboutContent {
     contactLabel: string;
     contactHref: string;
   };
+  cta: {
+    title: string;
+    body: string;
+    primaryLabel: string;
+    primaryHref: string;
+    secondaryLabel: string;
+    secondaryHref: string;
+  };
+}
+
+export interface ManufacturingType {
+  id: string;
+  title: string;
+  body: string;
+  features: string[];
+  href: string;
+  image: string;
+  imageAlt: string;
+  /** `contain` for white-background product renders, `cover` for photographs. */
+  fit: "contain" | "cover";
+}
+
+export interface ManufacturingContent {
+  /** Years of uPVC manufacturing (distinct from `company.stats.yearsInBusiness`). */
+  manufacturingYears: number;
+  seo: { title: string; description: string; keywords: string[] };
+  hero: AboutSectionHeading & {
+    body: string;
+    image: string;
+    imageAlt: string;
+    imageCaption: string;
+  };
+  intro: AboutSectionHeading & { paragraphs: string[] };
+  types: AboutSectionHeading & { body: string; items: ManufacturingType[] };
+  process: AboutSectionHeading & {
+    body: string;
+    steps: { title: string; description: string }[];
+  };
+  sites: AboutSectionHeading & {
+    /** `label` must match a `company.contact.addresses[].label` */
+    roles: { label: string; role: string; description: string }[];
+  };
+  faq: AboutSectionHeading & { items: { question: string; answer: string }[] };
   cta: {
     title: string;
     body: string;

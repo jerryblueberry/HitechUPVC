@@ -4,7 +4,7 @@ Owner: agent
 Last reviewed: 2026-09-27
 
 ## Purpose
-Products menu: Windows, Doors, Panels, plus a featured promo.
+Products menu: Windows, Doors, plus a featured promo.
 
 ## Design Decisions
 - **Dropdown** (`variant="dropdown"`): full-width panel under the header on `lg+`

@@ -2,7 +2,7 @@
 
 import { useId, useState, type FormEvent } from "react";
 
-const INTERESTS = ["Windows", "Doors", "Panels", "A site visit", "Something else"] as const;
+const INTERESTS = ["Windows", "Doors", "A site visit", "Something else"] as const;
 
 type Field = "name" | "email" | "phone" | "interest" | "message";
 
@@ -149,7 +149,7 @@ export function ContactForm() {
         Tell us what you need.
       </h2>
       <p className="mt-3 max-w-md text-charcoal/60">
-        Windows, doors, or panels — a short note is enough. We’ll come back to you.
+        Windows or doors — a short note is enough. We’ll come back to you.
       </p>
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
