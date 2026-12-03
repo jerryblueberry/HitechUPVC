@@ -20,7 +20,7 @@ Browse Hi-Tech uPVC windows and doors. Filter by category, opening type, and fin
 
 ## Design Decisions
 - First band: `page-top`, company hero copy + live casement 3D
-- Three family jumps go to `/products/windows`, and `/products/doors`
+- Three family jumps (windows, doors, glass) go to `/products/windows`, `/products/doors`, and `/products/glass`; config lives in `PRODUCT_LINES` (`lib/constants.ts`)
 - Sticky filter chips; grid 1 / 2 / 3 columns
 - Window/door cards use opening-type PNGs (no hero JPGs)
 - Quote CTAs go to `/contact` until the Get Quote form ships

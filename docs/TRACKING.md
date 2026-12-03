@@ -42,6 +42,9 @@ _(none)_
 
 ## Review
 
+- [ ] Manufacturing page — clean product hero, "How it is made" (uPVC + glass step-by-step), inline SVG profile/glass diagrams, HowTo JSON-LD, two new manufacturing guides, glass diagrams on `/products/glass`
+- [ ] SEO pass for glass — new guide `/guides/toughened-laminated-double-glazed-glass-nepal`, glass keywords (core, service areas, Organization schema, llms.txt), sitemap with truthful `lastModified` (`CONTENT_UPDATED`), image entries, and guide link on `/products/glass`
+- [ ] Glass as a product line — `/products/glass` page (`data/glass.json`, `GlassView`), third tile on home showcase / `/products` / why-upvc, "Glass" mega-menu column and footer link, sitemap, llms.txt, JSON-LD
 - [ ] Wall panels removed site-wide — Hi-Tech does not deal in wall panels: deleted `/products/panels` routes, `panels.json`, the panel 3D viewer, quote-builder Panels option, nav/sitemap/schema/llms.txt/SEO copy; manufacturing section is now four product lines
 - [ ] Manufacturing — home `ManufacturingShowcase` section + dedicated `/manufacturing` page (9 years manufacturing, product types, process, FAQ JSON-LD, sitemap, llms.txt, nav)
 - [ ] Phones — +977 985-1033536 is the primary number (header, mobile nav, contact, JSON-LD); Hitech Glass shows +977 981-0058285 via optional `address.phone`

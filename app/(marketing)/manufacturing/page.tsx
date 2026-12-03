@@ -53,6 +53,20 @@ function ManufacturingJsonLd() {
               },
             })),
           },
+          ...content.build.tracks.map((track) => ({
+            "@type": "HowTo",
+            "@id": `${absoluteUrl(path)}#how-${track.id}`,
+            name: track.title,
+            description: track.body,
+            image: absoluteUrl(content.hero.image),
+            step: track.steps.map((step, index) => ({
+              "@type": "HowToStep",
+              position: index + 1,
+              name: step.title,
+              text: step.body,
+              url: `${absoluteUrl(path)}#how-${track.id}`,
+            })),
+          })),
           {
             "@type": "FAQPage",
             "@id": `${absoluteUrl(path)}#faq`,

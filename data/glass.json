@@ -1,0 +1,113 @@
+{
+  "seo": {
+    "title": "Glass in Kathmandu, Nepal — Toughened, Laminated & Double-Glazed",
+    "description": "Hitech Glass in Lambagar, Kathmandu prepares toughened, laminated, double-glazed, and frosted glass for Hi-Tech uPVC windows and doors. Made to measure — call +977 981-0058285.",
+    "keywords": [
+      "glass Kathmandu",
+      "glass Nepal",
+      "toughened glass Kathmandu",
+      "laminated glass Nepal",
+      "double glazed glass Kathmandu",
+      "double glazing Nepal",
+      "frosted glass Kathmandu",
+      "glass processing Lambagar",
+      "Hitech Glass Lambagar",
+      "Hitech Glass Kathmandu",
+      "toughened vs laminated glass",
+      "glass for uPVC windows Nepal",
+      "double glazing manufacturer Nepal"
+    ]
+  },
+  "hero": {
+    "eyebrow": "Glass",
+    "title": "Glass made to measure, processed in Lambagar.",
+    "body": "Hitech Glass prepares toughened, laminated, double-glazed, and frosted glass for every Hi-Tech uPVC window and door — safety, insulation, and privacy chosen to suit each room.",
+    "image": "/images/stock/modern-interior.webp",
+    "imageAlt": "Clear glass balustrade and large glazed panels inside a modern building",
+    "imageCaption": "Cut, processed, and checked at our own glass unit before it reaches the frame."
+  },
+  "types": {
+    "eyebrow": "Glass types",
+    "title": "Four ways to glaze your openings.",
+    "body": "Pick one per window or door when you request a quote — or tell us the room and we will recommend one.",
+    "items": [
+      {
+        "id": "double-glazed",
+        "title": "Double glazed",
+        "body": "Two panes with a sealed gap for better insulation and less outside noise — a good fit for living areas and bedrooms.",
+        "features": [
+          "Insulation",
+          "Noise reduction",
+          "Less condensation"
+        ]
+      },
+      {
+        "id": "toughened",
+        "title": "Toughened",
+        "body": "Heat-treated safety glass that is stronger than ordinary glass and breaks into small blunt pieces. Suited to doors and large panes.",
+        "features": [
+          "Safety glass",
+          "Doors and large panes"
+        ]
+      },
+      {
+        "id": "laminated",
+        "title": "Laminated",
+        "body": "Two layers bonded around an interlayer, so the glass holds together if it cracks. Added protection for ground floors and balustrades.",
+        "features": [
+          "Holds together if cracked",
+          "Added security"
+        ]
+      },
+      {
+        "id": "frosted",
+        "title": "Frosted / privacy",
+        "body": "Obscure glass that lets daylight in while blocking the view — made for bathrooms, toilets, and street-facing rooms.",
+        "features": [
+          "Privacy",
+          "Diffused daylight"
+        ]
+      }
+    ]
+  },
+  "site": {
+    "eyebrow": "Where it is made",
+    "title": "Hitech Glass, Lambagar.",
+    "body": "Our glass unit in Kathmandu prepares the glass for every window and door we build. Call the glass team directly or visit.",
+    "label": "Hitech Glass"
+  },
+  "faq": {
+    "eyebrow": "Questions",
+    "title": "Choosing glass for your windows and doors.",
+    "items": [
+      {
+        "question": "Which glass type should I choose?",
+        "answer": "Double glazed suits most living areas and bedrooms for insulation and noise. Toughened or laminated is the safer choice for doors, low windows, and large panes. Frosted works for bathrooms and rooms that face the street. Tell us the room and we will recommend one."
+      },
+      {
+        "question": "Is glass included with Hi-Tech uPVC windows and doors?",
+        "answer": "Yes. Every window and door is glazed with the glass you choose in the quote builder, prepared at Hitech Glass in Lambagar and fitted into the frame."
+      },
+      {
+        "question": "What is the difference between toughened and laminated glass?",
+        "answer": "Toughened glass is heat-treated to be stronger and breaks into small blunt pieces. Laminated glass has an interlayer that keeps the pieces in place if it cracks. Both are safety glass; laminated also adds security."
+      },
+      {
+        "question": "How do I get a price?",
+        "answer": "Send your openings and preferred glass through the quote builder, WhatsApp, or call +977 981-0058285 (Hitech Glass) or +977 985-1033536. We measure on site and quote per opening."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Tell us the opening. We will pick the glass.",
+    "body": "Send sizes or a photo and we will recommend the right glass for each room.",
+    "primaryLabel": "Get a Free Quote",
+    "primaryHref": "/get-quote",
+    "secondaryLabel": "Contact Hitech Glass",
+    "secondaryHref": "/contact"
+  },
+  "guide": {
+    "label": "Read: toughened vs laminated vs double-glazed glass",
+    "href": "/guides/toughened-laminated-double-glazed-glass-nepal"
+  }
+}

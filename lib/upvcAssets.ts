@@ -62,6 +62,9 @@ export const CATEGORY_PNG: Record<ProductCategory, string> = {
   doors: "/images/hero/french.webp",
 };
 
+/** Glass has no 3D render — photograph of glazed panels and a glass balustrade. */
+export const GLASS_POSTER = "/images/stock/modern-interior.webp";
+
 /** Category posters for the home showcase. `null` = no still; use live or wash. */
 export function categoryShowcasePoster(
   category: ProductCategory

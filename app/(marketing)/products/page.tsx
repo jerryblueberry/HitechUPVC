@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { ProductsView } from "@/components/products/ProductsView";
-import { getColors, getCompany, getProducts } from "@/lib/getData";
+import { getColors, getCompany, getGlass, getProducts } from "@/lib/getData";
 import { absoluteUrl, getSiteUrl, pageMetadata } from "@/lib/seo";
 
-const TITLE = "uPVC Windows & Doors in Nepal";
+const TITLE = "uPVC Windows, Doors & Glass in Nepal";
 const DESCRIPTION =
-  "Browse Hi-Tech uPVC windows and doors — sliding, casement, tilt & turn, French, and folding systems made to measure in Tarakeshwar for Kathmandu and across Nepal.";
+  "Browse Hi-Tech uPVC windows and doors — sliding, casement, tilt & turn, French, and folding systems — plus toughened, laminated, and double-glazed glass from Hitech Glass. Made to measure for Kathmandu and across Nepal.";
 
 export const metadata: Metadata = pageMetadata(TITLE, DESCRIPTION, "/products", undefined, {
   keywords: [
@@ -13,6 +13,7 @@ export const metadata: Metadata = pageMetadata(TITLE, DESCRIPTION, "/products", 
     "uPVC doors Kathmandu",
     "uPVC windows Nepal",
     "uPVC doors Nepal",
+    "glass Kathmandu",
     "uPVC products Nepal",
     "made to measure windows Nepal",
     "Hi-Tech uPVC products",
@@ -70,7 +71,12 @@ export default function ProductsPage() {
   return (
     <>
       <ProductsJsonLd />
-      <ProductsView company={company} products={products} colors={colors} />
+      <ProductsView
+        company={company}
+        products={products}
+        colors={colors}
+        glassCount={getGlass().types.items.length}
+      />
     </>
   );
 }

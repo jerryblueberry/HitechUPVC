@@ -8,7 +8,7 @@ import { FaqList } from "@/components/ui/FaqList";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { WhyHero } from "@/components/why/WhyHero";
 import { WhyStudioViewer } from "@/components/why/WhyStudioViewer";
-import { quoteHref, whatsappHref } from "@/lib/constants";
+import { type ProductLineId, quoteHref, whatsappHref } from "@/lib/constants";
 import { IMAGES } from "@/lib/images";
 import type { Company, FAQ, Project } from "@/lib/types";
 
@@ -16,7 +16,7 @@ interface WhyUpvcViewProps {
   company: Company;
   faqs: FAQ[];
   projects: Project[];
-  counts: Record<"windows" | "doors", number>;
+  counts: Record<ProductLineId, number>;
 }
 
 const COMPARISONS = [

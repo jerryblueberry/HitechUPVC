@@ -54,6 +54,7 @@ export interface Navigation {
   products: {
     windows: NavItem[];
     doors: NavItem[];
+    glass: NavItem[];
     featured?: {
       title: string;
       description: string;
@@ -271,6 +272,15 @@ export interface ManufacturingType {
   fit: "contain" | "cover";
 }
 
+export interface ManufacturingTrack {
+  id: "upvc" | "glass";
+  eyebrow: string;
+  title: string;
+  body: string;
+  steps: { title: string; body: string }[];
+  facts: string[];
+}
+
 export interface ManufacturingContent {
   /** Years of uPVC manufacturing (distinct from `company.stats.yearsInBusiness`). */
   manufacturingYears: number;
@@ -287,6 +297,12 @@ export interface ManufacturingContent {
     body: string;
     steps: { title: string; description: string }[];
   };
+  /** Deep-dive on how uPVC frames and glass are manufactured. */
+  build: AboutSectionHeading & {
+    body: string;
+    tracks: ManufacturingTrack[];
+  };
+  guides: AboutSectionHeading & { items: { href: string; label: string }[] };
   sites: AboutSectionHeading & {
     /** `label` must match a `company.contact.addresses[].label` */
     roles: { label: string; role: string; description: string }[];
@@ -354,4 +370,35 @@ export interface Guide {
   relatedHrefs: GuideLink[];
   sections: GuideSection[];
   faqs: ServiceAreaFaq[];
+}
+
+export interface GlassType {
+  id: string;
+  title: string;
+  body: string;
+  features: string[];
+}
+
+export interface GlassContent {
+  seo: { title: string; description: string; keywords: string[] };
+  hero: AboutSectionHeading & {
+    body: string;
+    image: string;
+    imageAlt: string;
+    imageCaption: string;
+  };
+  types: AboutSectionHeading & { body: string; items: GlassType[] };
+  /** `label` must match a `company.contact.addresses[].label` */
+  site: AboutSectionHeading & { body: string; label: string };
+  /** Related buying guide linked from the FAQ column. */
+  guide: { label: string; href: string };
+  faq: AboutSectionHeading & { items: { question: string; answer: string }[] };
+  cta: {
+    title: string;
+    body: string;
+    primaryLabel: string;
+    primaryHref: string;
+    secondaryLabel: string;
+    secondaryHref: string;
+  };
 }

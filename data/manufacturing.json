@@ -2,7 +2,7 @@
   "manufacturingYears": 9,
   "seo": {
     "title": "uPVC Manufacturer in Kathmandu, Nepal",
-    "description": "Hi-Tech uPVC Profile Industries has manufactured uPVC windows, doors, profiles, and processed glass for 9 years at its own Tarakeshwar factory, Lambagar glass unit, and Tokha workshop. See what we make and how.",
+    "description": "See how Hi-Tech uPVC Profile Industries makes uPVC windows, doors, and glass in Kathmandu: multi-chamber profiles, steel reinforcement, fusion-welded corners, toughened, laminated, and double-glazed glass. 9 years of manufacturing.",
     "keywords": [
       "uPVC manufacturer Kathmandu",
       "uPVC manufacturer Nepal",
@@ -14,16 +14,22 @@
       "uPVC fabrication Kathmandu",
       "glass processing Kathmandu",
       "double glazing manufacturer Nepal",
-      "Hitech uPVC factory"
+      "Hitech uPVC factory",
+      "how uPVC windows are made",
+      "uPVC window manufacturing process",
+      "how double glazed units are made",
+      "uPVC profile multi-chamber",
+      "uPVC fusion welding",
+      "toughened glass manufacturing Nepal"
     ]
   },
   "hero": {
     "eyebrow": "Manufacturing",
     "title": "We make what we install — 9 years of uPVC manufacturing in Kathmandu.",
     "body": "Hi-Tech uPVC Profile Industries is not a trading shop. We cut, weld, glaze, and finish uPVC windows and doors in our own Tarakeshwar factory, process glass at Hitech Glass in Lambagar, and fabricate and display units at our Tokha workshop.",
-    "image": "/images/stock/workshop-tools.webp",
-    "imageAlt": "Fabricator welding at a workshop bench with sparks in the foreground",
-    "imageCaption": "Welded, cleaned, and checked in-house before any frame leaves the factory."
+    "image": "/images/hero/casement.webp",
+    "imageAlt": "White multi-chamber uPVC casement window made by Hi-Tech uPVC in Tarakeshwar",
+    "imageCaption": "Cut, welded, glazed, and checked in-house before any frame leaves the factory."
   },
   "intro": {
     "eyebrow": "Why it matters",
@@ -42,7 +48,12 @@
         "id": "windows",
         "title": "uPVC windows",
         "body": "Sliding, casement, and tilt & turn windows built on multi-chamber profiles with weather-tight gaskets and double glazing options.",
-        "features": ["Sliding", "Casement", "Tilt & turn", "Fixed lights"],
+        "features": [
+          "Sliding",
+          "Casement",
+          "Tilt & turn",
+          "Fixed lights"
+        ],
         "href": "/products/windows",
         "image": "/images/hero/sliding.webp",
         "imageAlt": "White uPVC sliding window",
@@ -52,7 +63,12 @@
         "id": "doors",
         "title": "uPVC doors",
         "body": "French, sliding, and folding doors with multi-point locking, for balconies, patios, and entrances.",
-        "features": ["French", "Sliding", "Folding / bi-fold", "Entrance"],
+        "features": [
+          "French",
+          "Sliding",
+          "Folding / bi-fold",
+          "Entrance"
+        ],
         "href": "/products/doors",
         "image": "/images/hero/folding.webp",
         "imageAlt": "White uPVC four-panel folding door",
@@ -62,7 +78,11 @@
         "id": "profiles",
         "title": "uPVC profiles",
         "body": "UV-stable, multi-chamber profile systems processed at our factory: cut, reinforced, and welded into frames for each opening.",
-        "features": ["Multi-chamber", "UV-stable", "Steel-reinforced where required"],
+        "features": [
+          "Multi-chamber",
+          "UV-stable",
+          "Steel-reinforced where required"
+        ],
         "href": "/why-upvc",
         "image": "/images/hero/casement.webp",
         "imageAlt": "White uPVC casement window frame with stepped profile",
@@ -72,8 +92,12 @@
         "id": "glass",
         "title": "Processed glass",
         "body": "Toughened, laminated, and double-glazed units prepared at Hitech Glass in Lambagar for safety, insulation, and noise reduction.",
-        "features": ["Toughened", "Laminated", "Double-glazed"],
-        "href": "/contact",
+        "features": [
+          "Toughened",
+          "Laminated",
+          "Double-glazed"
+        ],
+        "href": "/products/glass",
         "image": "/images/stock/modern-interior.webp",
         "imageAlt": "Large glazed panels and glass balustrade inside a modern building",
         "fit": "cover"
@@ -159,6 +183,18 @@
       {
         "question": "How can I visit or contact the factory?",
         "answer": "Call our main number, message us on WhatsApp, or use the contact page for phone numbers and directions to the Tarakeshwar factory, the Lambagar glass unit, and the Tokha workshop."
+      },
+      {
+        "question": "How are uPVC windows made?",
+        "answer": "Multi-chamber uPVC profile is cut to length with mitred ends, steel reinforcement is added where needed, and the corners are fusion-welded into one piece. After the welds are cleaned, hardware, gaskets, and glass are fitted and the unit is checked before dispatch."
+      },
+      {
+        "question": "What is a multi-chamber uPVC profile?",
+        "answer": "It is a uPVC section with several hollow chambers. The chambers trap air to slow heat flow and give space for steel reinforcement, so the frame is both insulating and strong."
+      },
+      {
+        "question": "What is the difference between toughened, laminated, and double-glazed glass?",
+        "answer": "Toughened glass is heat-treated for strength and breaks into small blunt pieces. Laminated glass has an interlayer that holds broken pieces together. Double-glazed units are two panes sealed around an air gap for insulation and noise reduction."
       }
     ]
   },
@@ -169,5 +205,110 @@
     "primaryHref": "/get-quote",
     "secondaryLabel": "Visit our sites",
     "secondaryHref": "/contact"
+  },
+  "build": {
+    "eyebrow": "How it is made",
+    "title": "From profile to glazed unit — step by step.",
+    "body": "Two workflows meet at the glazing bench: the uPVC frame built at our Tarakeshwar factory and the glass prepared at Hitech Glass in Lambagar.",
+    "tracks": [
+      {
+        "id": "upvc",
+        "eyebrow": "uPVC windows & doors",
+        "title": "How a uPVC window or door is built",
+        "body": "uPVC (unplasticised PVC) frames are made from rigid, UV-stabilised profile with several hollow chambers. The chambers trap air for insulation and hold a steel reinforcement where the frame needs extra strength.",
+        "steps": [
+          {
+            "title": "Drawing from the site measurement",
+            "body": "The measured opening becomes a cutting list: frame size, opening type, glass thickness, and colour. The frame is built to fit the opening, not trimmed on site."
+          },
+          {
+            "title": "Cutting profile and reinforcement",
+            "body": "Profile is cut to length with 45° mitred ends so the corners meet cleanly. Steel reinforcement is cut to match for the chambers that carry load."
+          },
+          {
+            "title": "Steel reinforcement",
+            "body": "Galvanised steel sections are fitted inside the main chamber of larger frames, sashes, and door leaves to resist bending and carry hardware."
+          },
+          {
+            "title": "Fusion welding the corners",
+            "body": "The mitred ends are pressed against a heated plate until the surface melts, then joined. The uPVC fuses into one piece, so the corner is sealed and strong rather than screwed or glued."
+          },
+          {
+            "title": "Cleaning the welds",
+            "body": "The raised bead left by welding is trimmed from the visible faces, leaving a smooth, even corner ready for finish and glazing."
+          },
+          {
+            "title": "Hardware, gaskets, and glazing",
+            "body": "Hinges, handles, rollers, and multi-point locks are fitted and adjusted. The glass unit is set on packers, held with glazing beads, and sealed with gaskets."
+          },
+          {
+            "title": "Final check and dispatch",
+            "body": "Each unit is checked for size, squareness, opening action, and sealing before it is wrapped and delivered for installation."
+          }
+        ],
+        "facts": [
+          "Multi-chamber profile",
+          "Steel-reinforced where required",
+          "Fusion-welded corners",
+          "Made to measure"
+        ]
+      },
+      {
+        "id": "glass",
+        "eyebrow": "Glass · Hitech Glass, Lambagar",
+        "title": "How glass is prepared for your windows and doors",
+        "body": "Every pane starts as flat sheet glass cut to the size of the frame. What happens next depends on the type you choose — heat treatment for toughened glass, bonding for laminated glass, or sealing two panes together for double glazing.",
+        "steps": [
+          {
+            "title": "Cutting to size",
+            "body": "Flat glass is scored and cut to the dimensions on the order, with a small clearance so the pane sits properly in the frame."
+          },
+          {
+            "title": "Edge finishing",
+            "body": "Cut edges are ground smooth so they are safe to handle and less likely to chip. Glass that will be toughened must be cut and finished first, because it cannot be cut afterwards."
+          },
+          {
+            "title": "Toughening (heat treatment)",
+            "body": "Toughened glass is heated and then cooled rapidly. This leaves the surfaces in compression, so the pane is several times stronger than ordinary glass and breaks into small blunt pieces."
+          },
+          {
+            "title": "Laminating",
+            "body": "Laminated glass bonds two panes around a clear interlayer using heat and pressure. If it cracks, the pieces stay attached to the interlayer and the pane holds together."
+          },
+          {
+            "title": "Assembling double-glazed units",
+            "body": "Two panes are separated by a spacer bar filled with moisture-absorbing desiccant, then sealed at the edge. The sealed gap cuts heat transfer and outside noise."
+          },
+          {
+            "title": "Cleaning, inspection, and packing",
+            "body": "Finished glass is cleaned, checked for scratches, chips, and seal quality, and packed for transport to the factory for glazing."
+          }
+        ],
+        "facts": [
+          "Toughened",
+          "Laminated",
+          "Double-glazed",
+          "Frosted / privacy"
+        ]
+      }
+    ]
+  },
+  "guides": {
+    "eyebrow": "Learn more",
+    "title": "Read how it works.",
+    "items": [
+      {
+        "href": "/guides/how-upvc-windows-are-made-nepal",
+        "label": "How uPVC windows are made — profile, welding, and glazing"
+      },
+      {
+        "href": "/guides/how-double-glazed-units-are-made-nepal",
+        "label": "How double-glazed units are made — spacer, seal, and glass"
+      },
+      {
+        "href": "/guides/toughened-laminated-double-glazed-glass-nepal",
+        "label": "Toughened vs laminated vs double-glazed glass"
+      }
+    ]
   }
 }

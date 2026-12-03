@@ -2,22 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { CATEGORY_LABELS, CATEGORY_PATHS } from "@/lib/constants";
-import { categoryShowcasePoster } from "@/lib/upvcAssets";
+import { PRODUCT_LINES, type ProductLineId } from "@/lib/constants";
+import { categoryShowcasePoster, GLASS_POSTER } from "@/lib/upvcAssets";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 
-type ShowcaseCategory = "windows" | "doors";
-
-const CATEGORIES: ShowcaseCategory[] = ["windows", "doors"];
-
-const DESCRIPTIONS: Record<ShowcaseCategory, string> = {
-  windows: "Sliding, casement, tilt & turn — made to measure.",
-  doors: "French, sliding, and folding for indoor-outdoor living.",
-};
-
 interface ProductCategoryShowcaseProps {
-  counts: Record<ShowcaseCategory, number>;
+  counts: Record<ProductLineId, number>;
 }
 
 /** Static product tiles — owned studio stills, no secondary WebGL. */
@@ -29,10 +20,10 @@ export function ProductCategoryShowcase({ counts }: ProductCategoryShowcaseProps
           <div className="max-w-2xl">
             <p className="eyebrow mb-4 text-gold">Our Products</p>
             <h2 className="font-display text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.05] tracking-tight text-charcoal text-balance">
-              Windows and doors, crafted for modern living.
+              Windows, doors, and glass — crafted for modern living.
             </h2>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-charcoal/70 sm:text-lg">
-              Every system is made to measure in white or any of our finishes.
+              Every system is made to measure — from the uPVC frame to the glass inside it.
             </p>
           </div>
           <MagneticButton
@@ -49,10 +40,12 @@ export function ProductCategoryShowcase({ counts }: ProductCategoryShowcaseProps
           </MagneticButton>
         </RevealOnScroll>
 
-        <div className="-mx-6 flex snap-x snap-mandatory scroll-px-6 touch-manipulation gap-8 overflow-x-auto overscroll-x-contain px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-10 md:overflow-visible md:px-0 md:pb-0 lg:gap-14">
-          {CATEGORIES.map((category, i) => {
-            const label = CATEGORY_LABELS[category];
-            const poster = categoryShowcasePoster(category);
+        <div className="-mx-6 flex snap-x snap-mandatory scroll-px-6 touch-manipulation gap-8 overflow-x-auto overscroll-x-contain px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:gap-10">
+          {PRODUCT_LINES.map((line, i) => {
+            const { id: category, label } = line;
+            const isGlass = category === "glass";
+            const poster = isGlass ? GLASS_POSTER : categoryShowcasePoster(category);
+            const count = counts[category];
 
             return (
               <RevealOnScroll
@@ -61,31 +54,36 @@ export function ProductCategoryShowcase({ counts }: ProductCategoryShowcaseProps
                 className="w-[78%] shrink-0 snap-start sm:w-[54%] md:w-auto"
               >
                 <Link
-                  href={CATEGORY_PATHS[category]}
+                  href={line.href}
                   className="group block focus-visible:outline-none"
                 >
                   <div className="relative aspect-[5/4] overflow-hidden rounded-[1.5rem] bg-[linear-gradient(180deg,var(--color-cream)_0%,#ffffff_48%,var(--color-surface)_100%)] ring-1 ring-charcoal/[0.05] transition-[box-shadow,transform] duration-700 ease-[var(--ease-premium)] group-hover:-translate-y-0.5 group-hover:shadow-[0_24px_48px_-34px_rgba(27,27,29,0.22)] group-focus-visible:ring-2 group-focus-visible:ring-gold group-focus-visible:ring-offset-4 group-focus-visible:ring-offset-surface motion-reduce:group-hover:translate-y-0">
                     {poster ? (
                       <Image
                         src={poster}
-                        alt={`Hi-Tech uPVC ${label}`}
+                        alt={
+                          isGlass
+                            ? "Clear glass balustrade and glazed panels — Hitech Glass, Kathmandu"
+                            : `Hi-Tech uPVC ${label}`
+                        }
                         fill
-                        sizes="(max-width: 768px) 78vw, 50vw"
-                        className="object-contain p-5 transition-[transform] duration-700 ease-[var(--ease-premium)] group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100 sm:p-7"
+                        sizes="(max-width: 768px) 78vw, 33vw"
+                        className={`transition-[transform] duration-700 ease-[var(--ease-premium)] group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100 ${
+                          isGlass ? "object-cover" : "object-contain p-5 sm:p-7"
+                        }`}
                       />
                     ) : null}
                   </div>
 
                   <div className="mt-6 px-1">
                     <p className="text-[0.8125rem] text-charcoal/45">
-                      {counts[category]}{" "}
-                      {counts[category] === 1 ? "style" : "styles"}
+                      {count} {count === 1 ? line.unit.one : line.unit.many}
                     </p>
                     <h3 className="mt-1 font-display text-[1.85rem] leading-tight tracking-tight text-charcoal sm:text-[2rem]">
                       {label}
                     </h3>
                     <p className="mt-2 max-w-[18rem] text-[0.9375rem] leading-relaxed text-charcoal/60">
-                      {DESCRIPTIONS[category]}
+                      {line.blurb}
                     </p>
                     <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-navy underline-offset-4 group-hover:underline">
                       Explore {label.toLowerCase()}

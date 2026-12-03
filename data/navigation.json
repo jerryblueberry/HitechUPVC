@@ -21,6 +21,12 @@
       { "label": "Folding Doors", "href": "/products/doors?type=folding" },
       { "label": "All Doors", "href": "/products/doors" }
     ],
+    "glass": [
+      { "label": "Double Glazed", "href": "/products/glass#glass-types" },
+      { "label": "Toughened", "href": "/products/glass#glass-types" },
+      { "label": "Laminated", "href": "/products/glass#glass-types" },
+      { "label": "All Glass", "href": "/products/glass" }
+    ],
     "featured": {
       "title": "New: Anthracite Grey Finish",
       "description": "Modern matte finish for contemporary architecture.",
@@ -30,6 +36,7 @@
   },
   "footer": [
     { "label": "Products", "href": "/products" },
+    { "label": "Glass", "href": "/products/glass" },
     { "label": "Get a Quote", "href": "/get-quote" },
     { "label": "Why uPVC", "href": "/why-upvc" },
     { "label": "Manufacturing", "href": "/manufacturing" },

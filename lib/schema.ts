@@ -94,7 +94,7 @@ export function buildLocalBusinessGraph(company: Company) {
         logo: logoUrl(company),
         image: logoUrl(company),
         description:
-          "Hi-Tech uPVC Profile Industries (Hitech uPVC, part of Hi-Tech Group Nepal) manufactures and installs made-to-measure uPVC windows and doors — 9 years of uPVC manufacturing, factory at Tarakeshwar, serving Kathmandu, Lalitpur, Bhaktapur, Pokhara, and across Nepal.",
+          "Hi-Tech uPVC Profile Industries (Hitech uPVC, part of Hi-Tech Group Nepal) manufactures and installs made-to-measure uPVC windows and doors, with processed glass from Hitech Glass in Lambagar — 9 years of uPVC manufacturing, factory at Tarakeshwar, serving Kathmandu, Lalitpur, Bhaktapur, Pokhara, and across Nepal.",
         slogan: company.tagline,
         telephone: company.contact.phones,
         email: company.contact.emails,
@@ -118,16 +118,21 @@ export function buildLocalBusinessGraph(company: Company) {
           "sliding doors",
           "folding doors",
           "double glazing",
+          "toughened glass",
+          "laminated glass",
+          "frosted glass",
+          "glass processing",
           "window installation",
         ],
         makesOffer: [
           { name: "uPVC windows", path: "/products/windows" },
           { name: "uPVC doors", path: "/products/doors" },
+          { name: "Toughened, laminated, and double-glazed glass", path: "/products/glass" },
         ].map((item) => ({
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: `${item.name} — made to measure and installed`,
+            name: `${item.name} — made to measure`,
             url: absoluteUrl(item.path),
           },
           areaServed: AREA_SERVED,

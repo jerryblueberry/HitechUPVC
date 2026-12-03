@@ -30,7 +30,17 @@ export const CORE_KEYWORDS = [
   "uPVC windows price Nepal",
   "uPVC Pokhara",
   "uPVC Tarakeshwar",
+  "glass Kathmandu",
+  "toughened glass Nepal",
+  "double glazing Nepal",
+  "Hitech Glass Lambagar",
 ] as const;
+
+/**
+ * Date (YYYY-MM-DD) site content last changed in a way worth re-crawling.
+ * Used as sitemap `lastModified` for static pages — bump when copy or products change.
+ */
+export const CONTENT_UPDATED = "2026-12-03";
 
 const BRAND_KEYWORDS = [
   "Hi-Tech uPVC Profile Industries",
@@ -74,7 +84,7 @@ export function defaultMetadata(): Metadata {
   const company = getCompany();
   const title = `uPVC Windows & Doors in Kathmandu, Nepal | ${BRAND_SHORT}`;
   const description =
-    "Hi-Tech uPVC (Hitech uPVC) manufactures uPVC windows and doors at its Tarakeshwar factory — installed across Kathmandu, Lalitpur, Bhaktapur, Pokhara, and Nepal. Free site measurement.";
+    "Hi-Tech uPVC (Hitech uPVC) manufactures uPVC windows, doors, and processed glass at its Tarakeshwar factory — installed across Kathmandu, Lalitpur, Bhaktapur, Pokhara, and Nepal. Free site measurement.";
 
   const verificationToken =
     process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();

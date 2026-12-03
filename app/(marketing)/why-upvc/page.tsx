@@ -5,6 +5,7 @@ import {
   getCompany,
   getDoors,
   getFAQs,
+  getGlass,
   getProjects,
   getWindows,
 } from "@/lib/getData";
@@ -87,6 +88,7 @@ export default function WhyUpvcPage() {
   const counts = {
     windows: getWindows().length,
     doors: getDoors().length,
+    glass: getGlass().types.items.length,
   };
 
   return (

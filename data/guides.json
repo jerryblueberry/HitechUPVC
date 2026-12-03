@@ -16,9 +16,22 @@
     "summary": "There is no single sticker price for made-to-measure uPVC. Size, glass, colour, hardware, and installation all change the quote. Here is how Hi-Tech prices work in Kathmandu and across Nepal.",
     "updated": "2026-11-10",
     "relatedHrefs": [
-      { "href": "/get-quote", "label": "Build a free quote" },
-      { "href": "/products/windows", "label": "uPVC windows" },
-      { "href": "/service-areas/kathmandu", "label": "Kathmandu installs" }
+      {
+        "href": "/get-quote",
+        "label": "Build a free quote"
+      },
+      {
+        "href": "/products/windows",
+        "label": "uPVC windows"
+      },
+      {
+        "href": "/service-areas/kathmandu",
+        "label": "Kathmandu installs"
+      },
+      {
+        "href": "/products/glass",
+        "label": "Glass options"
+      }
     ],
     "sections": [
       {
@@ -66,9 +79,18 @@
     "summary": "Aluminium looks slim. uPVC usually wins on insulation, noise, and condensation for valley living. Here is a practical comparison for Kathmandu, Lalitpur, and Bhaktapur.",
     "updated": "2026-11-10",
     "relatedHrefs": [
-      { "href": "/why-upvc", "label": "Why uPVC" },
-      { "href": "/products/windows", "label": "Window range" },
-      { "href": "/get-quote", "label": "Get a quote" }
+      {
+        "href": "/why-upvc",
+        "label": "Why uPVC"
+      },
+      {
+        "href": "/products/windows",
+        "label": "Window range"
+      },
+      {
+        "href": "/get-quote",
+        "label": "Get a quote"
+      }
     ],
     "sections": [
       {
@@ -112,9 +134,18 @@
     "summary": "Timber windows in Nepal fight termites, moisture, and annual varnish. uPVC with woodgrain foil keeps the look without the repair cycle — made by Hi-Tech in Tarakeshwar.",
     "updated": "2026-11-10",
     "relatedHrefs": [
-      { "href": "/why-upvc", "label": "Why uPVC" },
-      { "href": "/products/doors", "label": "uPVC doors" },
-      { "href": "/products/windows", "label": "uPVC windows" }
+      {
+        "href": "/why-upvc",
+        "label": "Why uPVC"
+      },
+      {
+        "href": "/products/doors",
+        "label": "uPVC doors"
+      },
+      {
+        "href": "/products/windows",
+        "label": "uPVC windows"
+      }
     ],
     "sections": [
       {
@@ -158,9 +189,22 @@
     "summary": "Kathmandu asks windows to block fine dust, heavy rain, winter chill, and road noise. Sealed multi-chamber uPVC with the right glass is built for that mix.",
     "updated": "2026-11-10",
     "relatedHrefs": [
-      { "href": "/products/windows", "label": "Window types" },
-      { "href": "/service-areas/kathmandu", "label": "Kathmandu service" },
-      { "href": "/service-areas/lalitpur", "label": "Lalitpur service" }
+      {
+        "href": "/products/windows",
+        "label": "Window types"
+      },
+      {
+        "href": "/service-areas/kathmandu",
+        "label": "Kathmandu service"
+      },
+      {
+        "href": "/service-areas/lalitpur",
+        "label": "Lalitpur service"
+      },
+      {
+        "href": "/products/glass",
+        "label": "Glass options"
+      }
     ],
     "sections": [
       {
@@ -203,9 +247,18 @@
     "summary": "Quality uPVC systems commonly last 25–30+ years with basic cleaning. UV-stable profiles and solid hardware matter more than marketing claims — especially under Kathmandu sun and monsoon.",
     "updated": "2026-11-10",
     "relatedHrefs": [
-      { "href": "/about", "label": "About Hi-Tech" },
-      { "href": "/gallery", "label": "Project gallery" },
-      { "href": "/get-quote", "label": "Get a quote" }
+      {
+        "href": "/about",
+        "label": "About Hi-Tech"
+      },
+      {
+        "href": "/gallery",
+        "label": "Project gallery"
+      },
+      {
+        "href": "/get-quote",
+        "label": "Get a quote"
+      }
     ],
     "sections": [
       {
@@ -249,9 +302,22 @@
     "summary": "Pick the opening style for the room, not just the photo. French doors suit classic openings; sliding saves swing space; folding opens entire walls to terraces.",
     "updated": "2026-11-10",
     "relatedHrefs": [
-      { "href": "/products/doors", "label": "Door range" },
-      { "href": "/products/doors/french-classic", "label": "French Classic" },
-      { "href": "/service-areas/pokhara", "label": "Pokhara installs" }
+      {
+        "href": "/products/doors",
+        "label": "Door range"
+      },
+      {
+        "href": "/products/doors/french-classic",
+        "label": "French Classic"
+      },
+      {
+        "href": "/service-areas/pokhara",
+        "label": "Pokhara installs"
+      },
+      {
+        "href": "/products/glass",
+        "label": "Glass options"
+      }
     ],
     "sections": [
       {
@@ -275,6 +341,215 @@
       {
         "question": "Can uPVC doors be used as main entrance doors?",
         "answer": "Many projects use reinforced uPVC entrance systems. Talk to us about security hardware and glass options for your elevation."
+      }
+    ]
+  },
+  {
+    "slug": "toughened-laminated-double-glazed-glass-nepal",
+    "title": "Toughened vs Laminated vs Double-Glazed Glass in Nepal",
+    "description": "Which glass for your windows and doors in Kathmandu? Compare toughened, laminated, double-glazed, and frosted glass for safety, insulation, noise, and privacy.",
+    "keywords": [
+      "toughened glass Nepal",
+      "laminated glass Kathmandu",
+      "double glazed glass Nepal",
+      "double glazing Kathmandu",
+      "frosted glass Nepal",
+      "toughened vs laminated glass",
+      "glass for uPVC windows Nepal",
+      "Hitech Glass Lambagar"
+    ],
+    "eyebrow": "Buying guide",
+    "headline": "Toughened, laminated, or double-glazed — which glass for your home?",
+    "summary": "Match the glass to the room. Double glazing for insulation and noise, toughened or laminated where safety matters, frosted where you need privacy.",
+    "updated": "2026-12-03",
+    "relatedHrefs": [
+      {
+        "href": "/products/glass",
+        "label": "Glass range"
+      },
+      {
+        "href": "/products/windows",
+        "label": "uPVC windows"
+      },
+      {
+        "href": "/get-quote",
+        "label": "Get a quote"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Double-glazed glass",
+        "body": "Two panes separated by a sealed gap. It slows heat moving through the window and cuts street noise, which helps in busy Kathmandu neighbourhoods. A good default for living rooms and bedrooms, especially paired with a multi-chamber uPVC frame."
+      },
+      {
+        "heading": "Toughened (tempered) glass",
+        "body": "Ordinary glass heat-treated so it is much stronger and, if it breaks, crumbles into small blunt pieces instead of sharp shards. Use it for doors, low windows, large panes, and anywhere people may lean or bump."
+      },
+      {
+        "heading": "Laminated glass",
+        "body": "Two layers of glass bonded around a plastic interlayer. If it cracks, the pieces stay stuck to the interlayer, so the pane keeps its shape. It adds protection for ground-floor openings, balustrades, and areas where security matters."
+      },
+      {
+        "heading": "Frosted and privacy glass",
+        "body": "Obscure glass lets daylight in while blocking the view. Common for bathrooms, toilets, and windows facing the street or a neighbour. It can be combined with toughened or double-glazed construction."
+      },
+      {
+        "heading": "How to choose by room",
+        "body": "Living room and bedrooms: double-glazed. Doors and large sliding panels: toughened. Ground floor, balustrades, and security-sensitive openings: laminated. Bathrooms: frosted. Tell Hitech Glass the room and size and we will recommend a build for each opening."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is toughened glass the same as laminated glass?",
+        "answer": "No. Toughened glass is heat-treated for strength and breaks into small blunt pieces. Laminated glass has an interlayer that holds broken pieces together. Both are safety glass, but they behave differently when broken."
+      },
+      {
+        "question": "Which glass is best for noise reduction in Kathmandu?",
+        "answer": "Double-glazed units reduce outside noise more than a single pane, and the effect is better when the uPVC frame seals tightly. Ask us about options for roadside rooms."
+      },
+      {
+        "question": "Can I choose different glass for each window?",
+        "answer": "Yes. In the quote builder you choose glass per opening, so a bathroom can be frosted while the living room is double-glazed."
+      },
+      {
+        "question": "Where is your glass prepared?",
+        "answer": "At Hitech Glass in Lambagar, Kathmandu, our own glass unit. Call +977 981-0058285 or visit /products/glass."
+      }
+    ]
+  },
+  {
+    "slug": "how-upvc-windows-are-made-nepal",
+    "title": "How uPVC Windows Are Made: Profile, Welding & Glazing",
+    "description": "How a uPVC window is manufactured: multi-chamber profile, steel reinforcement, fusion-welded corners, hardware, and glazing — as built at Hi-Tech uPVC in Kathmandu.",
+    "keywords": [
+      "how uPVC windows are made",
+      "uPVC window manufacturing process",
+      "uPVC fusion welding",
+      "multi-chamber uPVC profile",
+      "uPVC factory Kathmandu",
+      "uPVC manufacturer Nepal",
+      "Hi-Tech uPVC factory"
+    ],
+    "eyebrow": "Manufacturing guide",
+    "headline": "How uPVC windows are made — from profile to finished unit.",
+    "summary": "A good uPVC window is decided in the factory: the profile, the steel inside it, the welded corners, and the glass and hardware fitted to it.",
+    "updated": "2026-12-03",
+    "relatedHrefs": [
+      {
+        "href": "/manufacturing",
+        "label": "Our manufacturing"
+      },
+      {
+        "href": "/products/windows",
+        "label": "uPVC windows"
+      },
+      {
+        "href": "/guides/how-long-do-upvc-windows-last",
+        "label": "How long uPVC lasts"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Start with the profile",
+        "body": "uPVC profile is a rigid, UV-stabilised section with several hollow chambers. The chambers trap air, which slows heat flow, and leave room for steel reinforcement. More chambers and thicker walls generally mean a stiffer, better-insulating frame."
+      },
+      {
+        "heading": "Cutting and reinforcing",
+        "body": "Profile is cut to length with 45° mitred ends so the corners meet cleanly. Galvanised steel is cut to match and fitted inside the main chamber of larger frames, sashes, and door leaves, where it resists bending and gives hardware something solid to fix into."
+      },
+      {
+        "heading": "Fusion welding the corners",
+        "body": "The mitred ends are pressed against a heated plate until the surface melts, then pushed together and held while they cool. The two pieces fuse into one, so the corner is sealed and strong. Screwed or glued corners are weaker and can open over time."
+      },
+      {
+        "heading": "Cleaning, hardware, and glazing",
+        "body": "The raised weld bead is trimmed from visible faces. Hinges, handles, rollers, and locks are then fitted and adjusted, drainage slots are cut, and the glass unit is set on packers, held with beads, and sealed with gaskets."
+      },
+      {
+        "heading": "Final inspection",
+        "body": "Before dispatch each unit is checked for size, squareness, opening action, and sealing. Made-to-measure frames are built to the measured opening, which is why accurate site measurement matters."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why are uPVC corners welded?",
+        "answer": "Welding fuses the mitred ends into a single piece, giving a sealed, strong corner without gaps or screws that can loosen."
+      },
+      {
+        "question": "Is there steel inside uPVC windows?",
+        "answer": "In many frames, yes. Galvanised steel reinforcement sits inside a chamber of larger frames, sashes, and doors to add stiffness and hold hardware."
+      },
+      {
+        "question": "Do you manufacture in Kathmandu?",
+        "answer": "Yes. Hi-Tech uPVC cuts, welds, glazes, and finishes windows and doors at its own factory in Tarakeshwar, Kathmandu, with 9 years of manufacturing experience."
+      }
+    ]
+  },
+  {
+    "slug": "how-double-glazed-units-are-made-nepal",
+    "title": "How Double-Glazed Units Are Made: Spacer, Seal & Glass",
+    "description": "How a double-glazed unit is made: cutting glass, edge finishing, spacer bar and desiccant, sealing, and quality checks — and when to add toughened or laminated panes.",
+    "keywords": [
+      "how double glazed units are made",
+      "double glazing manufacturing Nepal",
+      "double glazed glass Kathmandu",
+      "spacer bar double glazing",
+      "toughened glass Nepal",
+      "Hitech Glass Lambagar",
+      "glass processing Kathmandu"
+    ],
+    "eyebrow": "Manufacturing guide",
+    "headline": "How double-glazed units are made.",
+    "summary": "A double-glazed unit is two panes of glass separated by a sealed spacer. The quality of the seal and the spacer decides how long it stays clear and insulating.",
+    "updated": "2026-12-03",
+    "relatedHrefs": [
+      {
+        "href": "/products/glass",
+        "label": "Glass range"
+      },
+      {
+        "href": "/manufacturing",
+        "label": "Our manufacturing"
+      },
+      {
+        "href": "/guides/toughened-laminated-double-glazed-glass-nepal",
+        "label": "Choosing glass type"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Cutting and edge finishing",
+        "body": "Flat glass is cut to the size of the frame, and the edges are ground smooth. Panes that will be toughened must be cut and finished first, because toughened glass cannot be cut afterwards."
+      },
+      {
+        "heading": "Choosing each pane",
+        "body": "Each pane of a double-glazed unit can be different. A common safety build uses toughened or laminated glass on one or both sides, and frosted glass can be used where privacy is needed."
+      },
+      {
+        "heading": "Spacer bar and desiccant",
+        "body": "A hollow spacer bar runs around the edge between the two panes. It is filled with desiccant that absorbs moisture trapped in the gap, which helps keep the unit from fogging inside."
+      },
+      {
+        "heading": "Sealing the unit",
+        "body": "The panes are pressed against the spacer and the edge is sealed. The seal keeps moisture out and holds the unit together, so it is the part that most affects the lifespan of the glass."
+      },
+      {
+        "heading": "Inspection and fitting",
+        "body": "Finished units are cleaned and checked for scratches, chips, and seal quality, then glazed into the uPVC frame with gaskets and beads."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why does a double-glazed unit fog up?",
+        "answer": "Fogging between the panes usually means the edge seal has failed and moist air has entered. A well-made seal and desiccant-filled spacer reduce the risk."
+      },
+      {
+        "question": "Does double glazing reduce noise?",
+        "answer": "Yes, compared with a single pane. The sealed gap and a tight uPVC frame together reduce outside noise, which helps in busy parts of Kathmandu."
+      },
+      {
+        "question": "Where is glass prepared for Hi-Tech windows?",
+        "answer": "At Hitech Glass in Lambagar, Kathmandu. Call +977 981-0058285 for glass enquiries."
       }
     ]
   }

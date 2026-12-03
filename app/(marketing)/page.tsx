@@ -15,6 +15,7 @@ import { whatsappHref } from "@/lib/constants";
 import {
   getCompany,
   getDoors,
+  getGlass,
   getManufacturing,
   getProjects,
   getTestimonials,
@@ -66,6 +67,7 @@ export default function HomePage() {
         counts={{
           windows: getWindows().length,
           doors: getDoors().length,
+          glass: getGlass().types.items.length,
         }}
       />
       <OpeningTypesExplainer />

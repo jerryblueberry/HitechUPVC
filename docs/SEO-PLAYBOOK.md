@@ -43,6 +43,10 @@ Brand spellings live in `BRAND_ALIASES` (`lib/seo.ts`) and feed Organization `al
 | `/` | uPVC windows & doors Kathmandu, Nepal; Hi-Tech / Hitech uPVC |
 | `/products/windows` | uPVC windows Kathmandu / Nepal / price |
 | `/products/doors` | uPVC doors Kathmandu / Nepal / price |
+| `/products/glass` | glass Kathmandu / toughened / laminated / double glazed glass Nepal; Hitech Glass Lambagar |
+| `/guides/how-upvc-windows-are-made-nepal` | how uPVC windows are made; uPVC manufacturing process; fusion welding |
+| `/guides/how-double-glazed-units-are-made-nepal` | how double glazed units are made; spacer bar; glass processing Kathmandu |
+| `/guides/toughened-laminated-double-glazed-glass-nepal` | toughened vs laminated glass; double glazing Nepal; glass for uPVC windows |
 | `/products/*/[slug]` | `<product> uPVC <type>, Kathmandu` |
 | `/service-areas/*` | uPVC windows & doors in Kathmandu / Lalitpur / Bhaktapur / Pokhara |
 | `/why-upvc` | uPVC vs wood / aluminium, best windows for Kathmandu |
@@ -50,6 +54,8 @@ Brand spellings live in `BRAND_ALIASES` (`lib/seo.ts`) and feed Organization `al
 | `/get-quote` | uPVC window / door price Nepal |
 | `/about` | uPVC manufacturer / company Kathmandu; Hi-Tech Group Nepal |
 | `/manufacturing` | uPVC manufacturer / factory Kathmandu & Nepal; uPVC window / door / profile manufacturer; glass processing Kathmandu |
+
+Sitemap (`app/sitemap.ts`): static pages use `CONTENT_UPDATED` (`lib/seo.ts`) as `lastModified` — **bump it whenever copy or products change** so crawlers see a truthful date; guides use their own `updated` field. Key pages list `images` for image search. Glass terms (`glass Kathmandu`, `toughened glass Nepal`, `double glazing Nepal`) are in `CORE_KEYWORDS`, service-area keywords, Organization `knowsAbout`/`makesOffer`, and `llms.txt`.
 
 Titles use the `%s | Hi-Tech uPVC` template — keep the page part under ~45 characters. Keep **uPVC** spelling consistent in titles, schema, and visible copy; misspellings (Hitech, High Tech) belong only in `alternateName`, keywords, and the footer brand line.
 

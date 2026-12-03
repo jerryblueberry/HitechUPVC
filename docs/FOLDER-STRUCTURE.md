@@ -11,6 +11,7 @@ frontend/
       products/windows/page.tsx
       products/windows/[slug]/page.tsx
       products/doors/page.tsx
+      products/glass/page.tsx
       products/doors/[slug]/page.tsx
       gallery/page.tsx
       about/page.tsx

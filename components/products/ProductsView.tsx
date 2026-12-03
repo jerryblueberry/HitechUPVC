@@ -6,28 +6,29 @@ import { ProductGrid } from "@/components/products/ProductGrid";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { WhyStudioViewer } from "@/components/why/WhyStudioViewer";
-import { CATEGORY_BLURBS, CATEGORY_LABELS, CATEGORY_PATHS, quoteHref, whatsappHref } from "@/lib/constants";
-import { CATEGORY_PNG } from "@/lib/upvcAssets";
+import { PRODUCT_LINES, type ProductLineId, quoteHref, whatsappHref } from "@/lib/constants";
+import { CATEGORY_PNG, GLASS_POSTER } from "@/lib/upvcAssets";
 import type { ColorSwatch, Company, ProductIndexEntry } from "@/lib/types";
 
-const JUMPS: Array<{
-  category: "windows" | "doors";
-  image: string | null;
-}> = [
-  { category: "windows", image: CATEGORY_PNG.windows },
-  { category: "doors", image: CATEGORY_PNG.doors },
-];
+const IMAGES: Record<ProductLineId, string> = {
+  windows: CATEGORY_PNG.windows,
+  doors: CATEGORY_PNG.doors,
+  glass: GLASS_POSTER,
+};
 
 interface ProductsViewProps {
   company: Company;
   products: ProductIndexEntry[];
   colors: ColorSwatch[];
+  /** Number of glass types on `/products/glass`. */
+  glassCount: number;
 }
 
-export function ProductsView({ company, products, colors }: ProductsViewProps) {
+export function ProductsView({ company, products, colors, glassCount }: ProductsViewProps) {
   const counts = {
     windows: products.filter((product) => product.category === "windows").length,
     doors: products.filter((product) => product.category === "doors").length,
+    glass: glassCount,
   };
 
   return (
@@ -71,51 +72,44 @@ export function ProductsView({ company, products, colors }: ProductsViewProps) {
           <RevealOnScroll className="mb-10 max-w-2xl">
             <p className="eyebrow mb-4 text-gold">Browse by family</p>
             <h2 className="font-display text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.05] tracking-tight text-charcoal text-balance">
-              Two systems. One workshop in Kathmandu.
+              Windows, doors, and glass. One workshop in Kathmandu.
             </h2>
           </RevealOnScroll>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
-            {JUMPS.map((jump, index) => {
-              const count = counts[jump.category];
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-6 lg:gap-8">
+            {PRODUCT_LINES.map((line, index) => {
+              const count = counts[line.id];
+              const isGlass = line.id === "glass";
               return (
-                <RevealOnScroll key={jump.category} delay={index * 0.08}>
-                  <Link
-                    href={CATEGORY_PATHS[jump.category]}
-                    className="group block"
-                  >
+                <RevealOnScroll key={line.id} delay={index * 0.08}>
+                  <Link href={line.href} className="group block">
                     <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-white ring-1 ring-charcoal/[0.05] shadow-[0_1px_2px_rgba(27,27,29,0.04),0_24px_48px_-28px_rgba(27,27,29,0.16)] transition-[transform,box-shadow] duration-500 ease-[var(--ease-premium)] group-hover:-translate-y-1">
                       <div
                         aria-hidden
                         className="absolute inset-0 bg-[linear-gradient(180deg,var(--color-cream)_0%,white_40%,var(--color-surface)_100%)]"
                       />
-                      {jump.image ? (
-                        <Image
-                          src={jump.image}
-                          alt={`Hi-Tech uPVC ${CATEGORY_LABELS[jump.category]} — made to measure in Nepal`}
-                          fill
-                          sizes="(max-width: 640px) 100vw, 33vw"
-                          className="object-contain p-8 transition-transform duration-700 ease-[var(--ease-premium)] group-hover:scale-[1.04]"
-                        />
-                      ) : (
-                        <div
-                          className="absolute inset-[14%] overflow-hidden rounded-2xl"
-                          style={{
-                            background:
-                              "repeating-linear-gradient(90deg, var(--color-bronze) 0px, var(--color-gold) 6px, var(--color-gold-muted) 10px, var(--color-gold) 14px, var(--color-bronze) 18px)",
-                          }}
-                          aria-hidden
-                        />
-                      )}
+                      <Image
+                        src={IMAGES[line.id]}
+                        alt={
+                          isGlass
+                            ? "Clear glass balustrade and glazed panels — Hitech Glass, Kathmandu"
+                            : `Hi-Tech uPVC ${line.label} — made to measure in Nepal`
+                        }
+                        fill
+                        sizes="(max-width: 640px) 100vw, 33vw"
+                        className={`transition-transform duration-700 ease-[var(--ease-premium)] group-hover:scale-[1.04] ${
+                          isGlass ? "object-cover" : "object-contain p-8"
+                        }`}
+                      />
                     </div>
                     <p className="mt-5 text-[0.8125rem] text-charcoal/45">
-                      {count} {count === 1 ? "style" : "styles"}
+                      {count} {count === 1 ? line.unit.one : line.unit.many}
                     </p>
                     <h3 className="mt-1 font-display text-[1.85rem] leading-tight tracking-tight text-charcoal">
-                      {CATEGORY_LABELS[jump.category]}
+                      {line.label}
                     </h3>
                     <p className="mt-2 max-w-[18rem] text-[0.9375rem] leading-relaxed text-charcoal/60">
-                      {CATEGORY_BLURBS[jump.category]}
+                      {line.blurb}
                     </p>
                   </Link>
                 </RevealOnScroll>

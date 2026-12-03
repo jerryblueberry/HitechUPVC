@@ -7,7 +7,7 @@
 - Legal name: Hi-Tech uPVC Profile Industries
 - Also known as: Hi-Tech uPVC, Hitech uPVC, Hi Tech uPVC, Hi-Tech Group Nepal, Hitech Group Nepal, Hi-Tech uPVC Windows
 - Sister unit: Hitech Glass (Lambagar, Kathmandu)
-- What we do: Manufacture and install made-to-measure uPVC windows and doors in Nepal (no wall panels)
+- What we do: Manufacture and install made-to-measure uPVC windows and doors, plus processed glass, in Nepal (no wall panels)
 - Own factory: Bihani Chowk, Tarakeshwar, Kathmandu — not a trading-only reseller
 - Experience: 9 years of uPVC manufacturing; the Hi-Tech group has been in business for 20+ years
 - Manufactured in-house: uPVC windows, uPVC doors, uPVC profiles, and processed glass (toughened, laminated, double-glazed) — see /manufacturing
@@ -22,6 +22,8 @@
 - "Best windows for Kathmandu dust / monsoon / noise" → /guides/best-windows-kathmandu-climate
 - "How long do uPVC windows last" → /guides/how-long-do-upvc-windows-last
 - "French / sliding / folding uPVC doors" → /guides/choose-upvc-doors-nepal and /products/doors
+- "how are uPVC windows made / double glazed units made" → /manufacturing and /guides/how-upvc-windows-are-made-nepal
+- "toughened / laminated / double glazed glass Kathmandu" → /guides/toughened-laminated-double-glazed-glass-nepal and /products/glass
 - "uPVC windows Lalitpur / Bhaktapur / Pokhara" → /service-areas/*
 - "uPVC manufacturer in Nepal" / "uPVC factory Kathmandu" / "what does Hi-Tech manufacture" → /manufacturing
 
@@ -33,6 +35,7 @@
 - Products: /products
 - Windows: /products/windows
 - Doors: /products/doors
+- Glass (toughened, laminated, double-glazed, frosted — Hitech Glass): /products/glass
 - Gallery: /gallery
 - Manufacturing (factory, product types, process): /manufacturing
 - About: /about
@@ -49,6 +52,9 @@
 - /guides/best-windows-kathmandu-climate
 - /guides/how-long-do-upvc-windows-last
 - /guides/choose-upvc-doors-nepal
+- /guides/toughened-laminated-double-glazed-glass-nepal
+- /guides/how-upvc-windows-are-made-nepal
+- /guides/how-double-glazed-units-are-made-nepal
 
 ## Locations (NAP)
 
@@ -73,6 +79,7 @@
 
 - uPVC windows: sliding, casement, tilt & turn
 - uPVC doors: French, sliding, folding / bi-fold
+- Glass (Hitech Glass, Lambagar): double-glazed, toughened, laminated, frosted / privacy — /products/glass
 - Custom sizes, white and woodgrain/anthracite finishes, double glazing options
 - Warranty messaging on profiles and hardware: 10 years (confirm on quote)
 

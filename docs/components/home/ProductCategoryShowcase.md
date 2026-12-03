@@ -4,7 +4,7 @@ Owner: agent
 Last reviewed: 2026-09-27
 
 ## Purpose
-Product tiles linking to Windows and Doors, each with a live 3D model.
+Product tiles linking to Windows, Doors, and Glass (static studio stills; glass uses a photograph, `object-cover`).
 
 ## Design Decisions
 - Apple-style modules: tall studio (`aspect-[3/4]`, `rounded-[2rem]`), caption **under** the model — no nested white card
@@ -15,10 +15,10 @@ Product tiles linking to Windows and Doors, each with a live 3D model.
 - “Explore our products” uses `MagneticButton` (charcoal pill, magnetic hover, tap scale) → `/products`
 - Hover/focus opens the unit; touch autoplays (`useCanHover`)
 - No overlay pills on the 3D — the tile itself is the link; caption under the model keeps “Explore …”
-- Mobile: snap scroller; `md+`: 3 columns with wide gutters
+- Mobile: snap scroller; `md+`: 3 columns (Windows, Doors, Glass) — tiles come from `PRODUCT_LINES`
 
 ## Props / Data
-- `counts: Record<ProductCategory, number>`
+- `counts: Record<ProductLineId, number>` (glass = number of glass types from `getGlass()`)
 
 ## Implementation Notes
 - File: `components/home/ProductCategoryShowcase.tsx`

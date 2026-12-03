@@ -3,6 +3,7 @@ import type {
   ColorSwatch,
   Company,
   FAQ,
+  GlassContent,
   ManufacturingContent,
   Navigation,
   Product,
@@ -23,6 +24,7 @@ import doorsData from "@/data/doors.json";
 import faqsData from "@/data/faqs.json";
 import guidesData from "@/data/guides.json";
 import manufacturingData from "@/data/manufacturing.json";
+import glassData from "@/data/glass.json";
 import navigationData from "@/data/navigation.json";
 import productsData from "@/data/products.json";
 import projectsData from "@/data/projects.json";
@@ -47,6 +49,10 @@ export function getAbout(): AboutContent {
 
 export function getManufacturing(): ManufacturingContent {
   return manufacturingData as ManufacturingContent;
+}
+
+export function getGlass(): GlassContent {
+  return glassData as GlassContent;
 }
 
 export function getQuote(): QuoteContent {

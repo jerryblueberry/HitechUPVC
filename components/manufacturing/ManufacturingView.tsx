@@ -1,6 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 import { CTASection } from "@/components/home/CTASection";
 import { ManufacturingTypeCard } from "@/components/manufacturing/ManufacturingTypeCard";
+import { ProfileDiagram } from "@/components/manufacturing/ProfileDiagram";
+import { GlassDiagram, type GlassKind } from "@/components/products/GlassDiagram";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { telHref, whatsappHref } from "@/lib/constants";
@@ -10,6 +13,12 @@ interface ManufacturingViewProps {
   content: ManufacturingContent;
   company: Company;
 }
+
+const GLASS_BUILDS: Array<{ kind: GlassKind; label: string }> = [
+  { kind: "toughened", label: "Toughened" },
+  { kind: "laminated", label: "Laminated" },
+  { kind: "double-glazed", label: "Double-glazed" },
+];
 
 const CARD =
   "rounded-3xl bg-white shadow-[0_1px_2px_rgba(27,27,29,0.04),0_12px_32px_-16px_rgba(27,27,29,0.12)] ring-1 ring-charcoal/[0.05]";
@@ -44,7 +53,7 @@ function SectionHeading({
 }
 
 export function ManufacturingView({ content, company }: ManufacturingViewProps) {
-  const { hero, intro, types, process, sites, faq, cta } = content;
+  const { hero, intro, types, build, guides, process, sites, faq, cta } = content;
   const mainPhone = company.contact.phones[0];
 
   const siteCards = sites.roles.flatMap((role) => {
@@ -86,26 +95,22 @@ export function ManufacturingView({ content, company }: ManufacturingViewProps) 
 
           <div className="relative mx-auto w-full max-w-xl lg:mx-0 lg:ml-auto lg:max-w-[32rem]">
             <figure className="relative">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-charcoal ring-1 ring-charcoal/5 shadow-[0_1px_2px_rgba(27,27,29,0.04),0_32px_64px_-24px_rgba(14,42,62,0.35)] sm:rounded-[2rem] lg:aspect-[4/5]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-[linear-gradient(180deg,var(--color-cream)_0%,#ffffff_55%,var(--color-surface)_100%)] ring-1 ring-charcoal/[0.05] shadow-[0_1px_2px_rgba(27,27,29,0.04),0_32px_64px_-32px_rgba(14,42,62,0.28)] sm:rounded-[2rem]">
                 <Image
                   src={hero.image}
                   alt={hero.imageAlt}
                   fill
                   priority
-                  className="object-cover"
+                  className="object-contain p-6 sm:p-10"
                   sizes="(max-width: 1023px) min(92vw, 576px), 512px"
                 />
-                <div
-                  className="absolute inset-0 bg-linear-to-t from-navy/75 via-navy/10 to-transparent"
-                  aria-hidden
-                />
-                <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-7 lg:p-8">
-                  <p className="eyebrow text-gold">Tarakeshwar · Kathmandu</p>
-                  <p className="mt-1.5 max-w-xs text-[0.8125rem] leading-relaxed text-surface/85 sm:mt-2 sm:text-sm">
-                    {hero.imageCaption}
-                  </p>
-                </figcaption>
               </div>
+              <figcaption className="mt-4 px-1">
+                <p className="eyebrow text-gold">Tarakeshwar · Kathmandu</p>
+                <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-charcoal/60">
+                  {hero.imageCaption}
+                </p>
+              </figcaption>
             </figure>
 
             <dl className="mt-4 grid grid-cols-2 gap-3">
@@ -173,7 +178,117 @@ export function ManufacturingView({ content, company }: ManufacturingViewProps) 
         </div>
       </section>
 
-      <section className="section-padding bg-surface-muted/50" aria-labelledby="mfg-process">
+      <section className="section-padding bg-surface-muted/50" aria-labelledby="mfg-build">
+        <div className="container-content">
+          <SectionHeading
+            id="mfg-build"
+            eyebrow={build.eyebrow}
+            title={build.title}
+            body={build.body}
+          />
+          <div className="space-y-16 lg:space-y-24">
+            {build.tracks.map((track) => (
+              <div
+                key={track.id}
+                id={`how-${track.id}`}
+                className="grid scroll-mt-28 gap-8 lg:grid-cols-12 lg:gap-14"
+              >
+                <RevealOnScroll className="lg:col-span-5">
+                  <div className="lg:sticky lg:top-28">
+                    <p className="eyebrow mb-3 text-gold">{track.eyebrow}</p>
+                    <h3 className="font-display text-[clamp(1.6rem,2.4vw,2.25rem)] leading-[1.1] tracking-tight text-charcoal text-balance">
+                      {track.title}
+                    </h3>
+                    <p className="mt-4 text-base leading-relaxed text-charcoal/65">
+                      {track.body}
+                    </p>
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                      {track.facts.map((fact) => (
+                        <li
+                          key={fact}
+                          className="rounded-full bg-white px-3 py-1 text-xs text-charcoal/70 ring-1 ring-charcoal/[0.08]"
+                        >
+                          {fact}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-7">
+                      {track.id === "upvc" ? (
+                        <ProfileDiagram />
+                      ) : (
+                        <div className="grid grid-cols-3 gap-3">
+                          {GLASS_BUILDS.map((item) => (
+                            <figure
+                              key={item.kind}
+                              className="rounded-2xl bg-white p-2 ring-1 ring-charcoal/[0.05] sm:p-3"
+                            >
+                              <GlassDiagram kind={item.kind} decorative />
+                              <figcaption className="mt-2 text-center text-[0.6875rem] leading-tight text-charcoal/65 sm:text-xs">
+                                {item.label}
+                              </figcaption>
+                            </figure>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </RevealOnScroll>
+
+                <RevealOnScroll delay={0.08} className="lg:col-span-7">
+                  <ol className="relative space-y-4">
+                    {track.steps.map((step, i) => (
+                      <li key={step.title} className={`${CARD} relative flex gap-4 p-5 sm:gap-5 sm:p-6`}>
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy font-display text-sm text-surface tabular-nums">
+                          {i + 1}
+                        </span>
+                        <div>
+                          <h4 className="font-display text-lg tracking-tight text-charcoal sm:text-xl">
+                            {step.title}
+                          </h4>
+                          <p className="mt-1.5 text-sm leading-relaxed text-charcoal/65 sm:text-base">
+                            {step.body}
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </RevealOnScroll>
+              </div>
+            ))}
+          </div>
+
+          <RevealOnScroll className="mt-14 lg:mt-20">
+            <div className={`${CARD} flex flex-col gap-5 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between`}>
+              <div>
+                <p className="eyebrow mb-2 text-gold">{guides.eyebrow}</p>
+                <p className="font-display text-xl tracking-tight text-charcoal sm:text-2xl">
+                  {guides.title}
+                </p>
+              </div>
+              <ul className="space-y-2 lg:max-w-md">
+                {guides.items.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="group inline-flex items-start gap-1.5 text-sm font-medium text-navy transition-colors hover:text-gold"
+                    >
+                      {item.label}
+                      <span
+                        aria-hidden
+                        className="transition-transform duration-300 group-hover:translate-x-0.5"
+                      >
+                        →
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </RevealOnScroll>
+        </div>
+      </section>
+
+      <section className="section-padding" aria-labelledby="mfg-process">
         <div className="container-content">
           <SectionHeading
             id="mfg-process"
@@ -201,7 +316,7 @@ export function ManufacturingView({ content, company }: ManufacturingViewProps) 
         </div>
       </section>
 
-      <section className="section-padding" aria-labelledby="mfg-sites">
+      <section className="section-padding bg-surface-muted/50" aria-labelledby="mfg-sites">
         <div className="container-content">
           <SectionHeading id="mfg-sites" eyebrow={sites.eyebrow} title={sites.title} />
           <ul className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:gap-5">
@@ -237,7 +352,7 @@ export function ManufacturingView({ content, company }: ManufacturingViewProps) 
         </div>
       </section>
 
-      <section className="section-padding bg-surface-muted/50" aria-labelledby="mfg-faq">
+      <section className="section-padding" aria-labelledby="mfg-faq">
         <div className="container-content grid gap-10 lg:grid-cols-12 lg:gap-16">
           <RevealOnScroll className="lg:col-span-4">
             <p className="eyebrow mb-4 text-gold">{faq.eyebrow}</p>

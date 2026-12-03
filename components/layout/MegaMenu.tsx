@@ -15,6 +15,7 @@ interface MegaMenuProps {
 const COLUMNS = [
   { key: "windows", label: "Windows" },
   { key: "doors", label: "Doors" },
+  { key: "glass", label: "Glass" },
 ] as const;
 
 function ProductColumns({
@@ -54,7 +55,7 @@ function ProductColumns({
       ))}
 
       {products.featured && (
-        <div className="sm:col-span-3 lg:col-span-6">
+        <div className="sm:col-span-2 lg:col-span-3">
           <div className="flex h-full flex-col justify-between rounded-2xl bg-white p-5 ring-1 ring-charcoal/5 shadow-[0_1px_2px_rgba(27,27,29,0.04),0_16px_36px_-24px_rgba(27,27,29,0.16)] sm:rounded-[1.5rem] sm:p-7">
             <div>
               <p className="eyebrow mb-3 text-gold">Featured</p>

@@ -25,6 +25,39 @@ export const CATEGORY_BLURBS: Record<ProductCategory, string> = {
   doors: "French, sliding, and folding for indoor-outdoor living.",
 };
 
+/** Every product line on the site — windows and doors are 3D systems, glass is a static line. */
+export type ProductLineId = ProductCategory | "glass";
+
+export const PRODUCT_LINES: Array<{
+  id: ProductLineId;
+  label: string;
+  href: string;
+  blurb: string;
+  unit: { one: string; many: string };
+}> = [
+  {
+    id: "windows",
+    label: CATEGORY_LABELS.windows,
+    href: CATEGORY_PATHS.windows,
+    blurb: CATEGORY_BLURBS.windows,
+    unit: { one: "style", many: "styles" },
+  },
+  {
+    id: "doors",
+    label: CATEGORY_LABELS.doors,
+    href: CATEGORY_PATHS.doors,
+    blurb: CATEGORY_BLURBS.doors,
+    unit: { one: "style", many: "styles" },
+  },
+  {
+    id: "glass",
+    label: "Glass",
+    href: "/products/glass",
+    blurb: "Double glazed, toughened, laminated, and frosted — processed in Lambagar.",
+    unit: { one: "type", many: "types" },
+  },
+];
+
 /** `wa.me` requires digits only, no plus or spaces. */
 /** Quote builder link, optionally opening step one on a product (and opening type). */
 export function quoteHref(product?: ProductCategory, type?: OpeningType): string {
